@@ -1,10 +1,10 @@
 # Công Thức STEM · 1.0.0 RC2
 
-**[Tải CongThucSTEM-Setup.exe](https://xulytiengviet.github.io/congthuc/CongThucSTEM-Setup.exe)** · [SHA-256](SHA256SUMS.txt) · [Hướng dẫn](https://xulytiengviet.github.io/congthuc/) · [Dùng thử trong trình duyệt](https://xulytiengviet.github.io/congthuc/demo.html)
+**[Dùng bản web](https://xulytiengviet.github.io/congthuc/demo.html)** · [SHA-256](SHA256SUMS.txt) · [Hướng dẫn](https://xulytiengviet.github.io/congthuc/) · [Dùng thử trong trình duyệt](https://xulytiengviet.github.io/congthuc/demo.html)
 
-Tiện ích COM cho Microsoft Office desktop trên Windows 10/11 x86 và x64. Một tệp cài chứa hai DLL đã biên dịch, giao diện Ribbon, 30 phương trình Office Math, 30 ảnh PNG và trình soạn ngoại tuyến. Dùng trên tài khoản Windows hiện tại. Tệp RC2 chưa ký Authenticode. Chưa có kết quả chạy trên Office thật hoặc báo cáo quét Defender được xác nhận.
+Tiện ích COM cho Microsoft Office desktop trên Windows 10/11 x86 và x64. Một tệp cài chứa hai DLL đã biên dịch, giao diện Ribbon, 30 phương trình Office Math, 30 ảnh PNG và trình soạn ngoại tuyến. Dùng trên tài khoản Windows hiện tại. Tệp RC2 chưa ký Authenticode. Microsoft Defender không phát hiện mối đe dọa trong EXE của RC2 tại thời điểm quét. Chrome trên Windows cảnh báo hoặc chặn lượt tải từ GitHub Pages. Không bỏ qua cảnh báo và chưa nên cài RC2. Chưa có kết quả Office thật.
 
-Phát triển bởi **Long Ngo** · [MIT 2026](LICENSE) · [Báo cáo kiểm nghiệm](audit.json) · [GitHub Releases](https://github.com/xulytiengviet/congthuc/releases)
+Phát triển bởi **Long Ngo** · [MIT 2026](LICENSE) · [Báo cáo tổng hợp](RC2-report.json) · [GitHub Releases](https://github.com/xulytiengviet/congthuc/releases)
 
 ## Địa lý
 
@@ -21,7 +21,9 @@ Mở thẻ Địa lý của trình soạn ngoại tuyến hoặc bản web. Gõ 
 
 Bắc và Đông dùng k = 1, Nam và Tây dùng k = −1. Nhập trị tuyệt đối của độ, phút và giây. Bộ đổi góc chung giới hạn 180°, cần tự kiểm tra giới hạn 90° khi nhập vĩ độ. Chỉ dùng khoảng cách Euclid cho tọa độ phẳng cùng hệ quy chiếu, cùng đơn vị.
 
-## Cài đặt
+## Cài đặt cho bản đã được xác minh
+
+**Tạm hoãn cài RC2**. Chrome ghi nhận cảnh báo trong lượt tải thử. Giữ nguyên các lớp bảo vệ. [Bằng chứng Chrome](chrome-report.json).
 
 1. Lưu tài liệu và đóng Word, Excel, PowerPoint. Nếu đã chạy bản 0.1, xem phần chuyển phiên bản bên dưới.
 2. Chạy **CongThucSTEM-Setup.exe** và chọn **Yes** để cài hoặc cập nhật. Nếu Windows hoặc chính sách cơ quan chặn tệp, hãy kiểm tra với quản trị viên. Có thể so sánh kết quả `Get-FileHash .\CongThucSTEM-Setup.exe` với SHA256SUMS.txt.
@@ -65,6 +67,12 @@ Kiểm tra thêm bằng mắt, sửa phương trình Word, lưu DOCX, XLSX và P
 - Trong bản ZIP mã nguồn, PowerShell chạy `.\windows\verify.ps1` để đối chiếu SHA-256 của EXE, xem trạng thái Authenticode và quét Defender. Thêm `-Installed` để kiểm tra cả hai DLL đã cài. Cần Microsoft Defender đang hoạt động, dữ liệu nhận dạng cập nhật và quyền quét. Script dừng nếu không quét được. Không tắt SmartScreen hoặc chính sách bảo mật Office để cài.
 - Để ký, dùng máy Windows có chứng chỉ ký mã được tin cậy trong CurrentUser/My cùng Windows SDK SignTool, Python, Zig, Node, canvas và objdump. Thiết lập STEM_CERT_THUMBPRINT với thumbprint công khai và STEM_TIMESTAMP_URL với URL RFC 3161 của nhà cung cấp. Chạy `python windows/build.py --sign` để ký và xác minh hai DLL trước khi nhúng, sau đó ký và xác minh EXE. Chạy lại kiểm tra trên đúng tệp đã ký với `-Installed -RequireSigned`. Không lưu khóa riêng trong kho.
 - Tham khảo [SignTool](https://learn.microsoft.com/windows/win32/seccrypto/signtool) và [Microsoft Defender](https://learn.microsoft.com/defender-endpoint/command-line-arguments-microsoft-defender-antivirus).
+
+## Kết quả kiểm nghiệm sau phát hành
+
+- [Microsoft Defender](https://github.com/xulytiengviet/congthuc/actions/runs/52674456663) đã quét EXE với bộ nhận diện 1.469.20.0. Báo cáo gốc audit.json được tạo trước lần quét này.
+- [Google Chrome trên Windows](https://github.com/xulytiengviet/congthuc/actions/runs/52674671417) quan sát lượt tải qua GitHub Pages. Đây không phải chứng nhận của Google, cũng không bảo đảm mọi máy đều nhận cùng kết quả.
+- [Kiểm thử trình duyệt](https://github.com/xulytiengviet/congthuc/actions/runs/52674456469) dùng API Office mô phỏng. Cần chạy kiểm tra trong từng ứng dụng Office desktop để có bằng chứng thực tế.
 
 ## Quy trình RC2
 

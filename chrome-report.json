@@ -1,0 +1,15 @@
+{
+  "url": "https://xulytiengviet.github.io/congthuc/CongThucSTEM-Setup.exe",
+  "expected": "6cfa91c78d838cb6a26a8558387c61320f068be580d4708944f8eacd5fb5cd81",
+  "utc": "2026-12-30T03:54:46.674352+00:00",
+  "observation": "WARNING_OR_BLOCK",
+  "mode": "Windows Chrome WebDriver, fresh profile",
+  "executed": false,
+  "version": "159.0.8154.59",
+  "download_ui": {
+    "dangerType": 1,
+    "dangerous": true,
+    "state": 4,
+    "visible": ""
+  }
+}

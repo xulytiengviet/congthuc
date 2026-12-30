@@ -1,21 +1,21 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Công Thức STEM · Soạn công thức cho Microsoft Office</title><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.png"></head>
+<!doctype html><html lang="vi"><head><style>.hero .warning{padding:14px;border-left:4px solid #c5721b;background:#fff4df;color:#713c09;font-size:15px}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Công Thức STEM · Soạn công thức cho Microsoft Office</title><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.png"></head>
 <body><nav><strong><img src="icon.png" alt="" width="32" height="32"> Công Thức STEM</strong><a href="#setup">Cài đặt</a> · <a href="#guide">Hướng dẫn</a> · <a href="https://github.com/xulytiengviet/congthuc">GitHub ↗</a></nav>
 <div class="wrap">
 <div class="hero">
 <div><small>MICROSOFT OFFICE &nbsp; / &nbsp; 1.0 RC2</small>
 <h1>Công Thức STEM<br><em>ngay trong Office.</em></h1>
 <p>Một thẻ Ribbon cho Word, Excel và PowerPoint. Chèn 30 mẫu Toán, Vật lý, Hóa học, Sinh học và Địa lý ngay cả khi ngoại tuyến.</p>
-<a class="btn primary" href="CongThucSTEM-Setup.exe" download>Tải bộ cài Windows ↓</a>
-<a class="btn" href="demo.html">Mở trình soạn thảo ↗</a>
+<p class="warning"><b>Tạm hoãn cài đặt RC2</b><br>Chrome trên Windows đã cảnh báo hoặc chặn lượt tải EXE chưa ký. Hãy dùng trình soạn trên web và giữ nguyên chế độ bảo vệ.</p>
+<a class="btn primary" href="demo.html">Mở trình soạn thảo ↗</a>
 <p><small>Office 32-bit và 64-bit · Windows 10/11 · RC2 chưa ký<br><a href="SHA256SUMS.txt">Kiểm tra SHA-256</a> · <a href="#setup">Hướng dẫn cài</a></small></p></div>
 <iframe src="demo.html" title="Thử soạn công thức trực tiếp"></iframe></div>
 <section id="geo-guide"><h2>Địa lý · 6 bài tính nhanh</h2><p>Chọn <b>Địa lý</b> trong trình soạn thảo, chọn dạng bài rồi thay số. Ô kết quả giúp kiểm tra phép tính. Nút trên Ribbon chèn biểu thức gốc.</p>
 <div class="cards"><article><h3>Tọa độ</h3>10°15′30″ Bắc tương ứng 10,258333° Bắc. Dùng dấu âm cho Nam và Tây. Khoảng cách phẳng cần hai điểm theo mét trong cùng hệ tọa độ.</article>
 <article><h3>Tỷ lệ xích</h3>Với bản đồ 1 : 50 000, mỗi cm bằng 500 m ngoài thực địa. Đo được 4 cm thì khoảng cách thực là 2 km.</article>
 <article><h3>Nhiệt độ</h3>Bốn lần đo cách đều 24, 26, 28 và 30 °C cho trung bình 27 °C và biên độ 6 °C.</article></div></section>
-<section id="setup"><h2>Cài một lần cho ba ứng dụng</h2>
+<section id="setup"><h2>Cài đặt Windows · Chờ xác minh</h2>
 <div class="cards">
-<article><h3>01 · Tải bộ cài</h3>Lưu tài liệu, đóng Word, Excel và PowerPoint. Tải <a href="CongThucSTEM-Setup.exe" download>CongThucSTEM-Setup.exe</a>. Tệp đã chứa cả hai DLL và thư viện mẫu.</article>
+<article><h3>01 · Tải bộ cài</h3>Chỉ thực hiện các bước sau với bản đã được xác minh. RC2 đang có cảnh báo. <a href="RC2-report.json">Đọc báo cáo</a>.</article>
 <article><h3>02 · Chọn Yes</h3>Chạy tệp và chọn Yes để cài hoặc cập nhật cho tài khoản hiện tại. Không cần máy chủ, Node.js hay chứng chỉ phát triển.</article>
 <article><h3>03 · Mở Office</h3>Chọn thẻ <b>Công Thức STEM</b> trên Ribbon. Đặt con trỏ trong tài liệu và bấm tên một mẫu để chèn. Muốn gỡ, đóng Office, chạy lại bộ cài và chọn No rồi OK.</article>
 </div><p>Bản RC2 chưa ký và chưa thử trên Office thật. Nếu từng chạy bản 0.1, xem <a href="https://github.com/xulytiengviet/congthuc#chuyển-từ-01-và-gỡ">cách dừng bản cũ</a>. <a href="https://github.com/xulytiengviet/congthuc/archive/refs/heads/main.zip">Tải mã nguồn ZIP</a>.</p>
@@ -30,5 +30,5 @@
 <li><b>Sinh học</b> · Chọn Tần số alen, sửa các chỉ số <code>N_{AA}</code> và <code>N_{Aa}</code> theo ký hiệu của bài.</li></ol>
 <p>Tiện ích dàn trang một dòng theo một phần cú pháp LaTeX. Chưa hỗ trợ ma trận, tự cân bằng phản ứng hay kiểm tra tính đúng của biểu thức. Lưu mã trước khi đổi mẫu. Không tự đồng bộ thay đổi từ tài liệu về mã JSON.</p>
 </section><section><h2>Kiểm nghiệm và phát hành</h2>
-<p>RC2 chưa có chữ ký công khai. Báo cáo đóng gói xác nhận cấu trúc tệp và SHA-256. Kết quả Defender, Chrome Safe Browsing và Office desktop cần được xác minh riêng. Giữ nguyên các tính năng bảo vệ khi tải.</p>
-<a href="audit.json">Báo cáo JSON</a> · <a href="https://github.com/xulytiengviet/congthuc/actions">GitHub Actions</a> · <a href="https://github.com/xulytiengviet/congthuc/releases">GitHub Releases</a></section><footer>Phát triển bởi Long Ngo · <a href="LICENSE">MIT</a> · 2026 &nbsp; / &nbsp; <a href="https://github.com/xulytiengviet/congthuc/issues">Báo lỗi</a></footer></div></body></html>
+<p>RC2 chưa có chữ ký công khai. Báo cáo đóng gói xác nhận cấu trúc tệp và SHA-256. Microsoft Defender không phát hiện mối đe dọa trong EXE đã quét. Chrome trên Windows cảnh báo hoặc chặn lượt tải từ GitHub Pages. Không bỏ qua cảnh báo và chưa nên cài RC2. Chưa kiểm thử Office thật. Giữ nguyên các tính năng bảo vệ khi tải.</p>
+<a href="RC2-report.json">Báo cáo tổng hợp JSON</a> · <a href="https://github.com/xulytiengviet/congthuc/actions/runs/52674456663">Defender</a> · <a href="https://github.com/xulytiengviet/congthuc/actions/runs/52674671417">Chrome</a> · <a href="https://github.com/xulytiengviet/congthuc/actions">GitHub Actions</a> · <a href="https://github.com/xulytiengviet/congthuc/releases">GitHub Releases</a></section><footer>Phát triển bởi Long Ngo · <a href="LICENSE">MIT</a> · 2026 &nbsp; / &nbsp; <a href="https://github.com/xulytiengviet/congthuc/issues">Báo lỗi</a></footer></div></body></html>
