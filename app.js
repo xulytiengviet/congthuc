@@ -120,6 +120,7 @@ function download(url,name){
 }
 el('png').onclick=()=>download(canvas.toDataURL(),'CongThuc.png')
 el('save').onclick=()=>download('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify([subject,input.value])),'CongThuc.json')
+el('openButton').onclick=()=>el('open').click()
 el('open').onchange=async e=>{
   const file=e.target.files[0]
   if(!file)return
