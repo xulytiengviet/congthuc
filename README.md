@@ -1,11 +1,12 @@
-# Công Thức STEM · 1.0.0 RC2
+# Công Thức STEM · 1.0.0 RC3
 
-**[Dùng bản web](https://xulytiengviet.github.io/congthuc/demo.html)** · [SHA-256](SHA256SUMS.txt) · [Hướng dẫn](https://xulytiengviet.github.io/congthuc/) · [Dùng thử trong trình duyệt](https://xulytiengviet.github.io/congthuc/demo.html)
-Chọn **Tải về** trên [trang chủ](https://xulytiengviet.github.io/congthuc/) rồi mở CongThucSTEM.html bằng trình duyệt để dùng ngoại tuyến. Chọn **Dùng ngay** để soạn trực tuyến. Tiện ích Office có liên kết riêng và cần kết nối mạng.
+**[Tải EXE Windows](https://github.com/xulytiengviet/congthuc/releases/download/v1.0.0-rc.3/CongThucSTEM-Setup.exe)** · [Báo cáo và SHA-256 RC3](https://github.com/xulytiengviet/congthuc/releases/tag/v1.0.0-rc.3) · [Hướng dẫn cài và gỡ](RC3.md) · [Dùng ngay](https://xulytiengviet.github.io/congthuc/demo.html)
 
-Tiện ích COM cho Microsoft Office desktop trên Windows 10/11 x86 và x64. Một tệp cài chứa hai DLL đã biên dịch, giao diện Ribbon, 30 phương trình Office Math, 30 ảnh PNG và trình soạn ngoại tuyến. Dùng trên tài khoản Windows hiện tại. Tệp RC2 chưa ký Authenticode. Microsoft Defender không phát hiện mối đe dọa trong EXE và hai DLL của RC2 tại thời điểm quét. Chrome trên Windows cảnh báo hoặc chặn lượt tải từ GitHub Pages. Không bỏ qua cảnh báo và chưa nên cài RC2. Chưa có kết quả Office thật.
+Bản thử nghiệm chưa ký Authenticode, chưa kiểm thử trong Office desktop thật. Cài cho tài khoản Windows hiện tại để thêm thẻ Công Thức STEM vào Word (phương trình OMML), Excel và PowerPoint (ảnh PNG). Hỗ trợ Office x86/x64, 30 mẫu thuộc 5 môn. Nếu có cảnh báo, dừng cài đặt và dùng bản web.
 
-Phát triển bởi **Long Ngo** · [MIT 2026](LICENSE) · [Báo cáo tổng hợp](RC2-report.html) · [JSON](RC2-report.json) · [GitHub Releases](https://github.com/xulytiengviet/congthuc/releases)
+Trên [trang chủ](https://xulytiengviet.github.io/congthuc/), chọn **Tải HTML** để dùng độc lập ngoại tuyến. Tệp XML dành cho Office web cần mạng. EXE và SHA256SUMS.txt cũ ở gốc kho thuộc RC2, không dùng để cài hoặc đối chiếu RC3.
+
+Long Ngo · [MIT](LICENSE)
 
 ## Bản web và Google Search Console
 
@@ -30,12 +31,12 @@ Mở thẻ Địa lý của trình soạn ngoại tuyến hoặc bản web. Gõ 
 
 Bắc và Đông dùng k = 1, Nam và Tây dùng k = −1. Nhập trị tuyệt đối của độ, phút và giây. Bộ đổi góc chung giới hạn 180°, cần tự kiểm tra giới hạn 90° khi nhập vĩ độ. Chỉ dùng khoảng cách Euclid cho tọa độ phẳng cùng hệ quy chiếu, cùng đơn vị.
 
-## Cài đặt cho bản đã được xác minh
+## Cài thử RC3 trên Windows
 
 **Tạm hoãn cài RC2**. Chrome ghi nhận cảnh báo trong lượt tải thử. Giữ nguyên các lớp bảo vệ. [Bằng chứng Chrome](chrome-report.json).
 
 1. Lưu tài liệu và đóng Word, Excel, PowerPoint. Nếu đã chạy bản 0.1, xem phần chuyển phiên bản bên dưới.
-2. Chạy **CongThucSTEM-Setup.exe** và chọn **Yes** để cài hoặc cập nhật. Nếu Windows hoặc chính sách cơ quan chặn tệp, hãy kiểm tra với quản trị viên. Có thể so sánh kết quả `Get-FileHash .\CongThucSTEM-Setup.exe` với SHA256SUMS.txt.
+2. Chạy **CongThucSTEM-Setup.exe** và chọn **Yes** để cài hoặc cập nhật. Nếu Windows hoặc chính sách cơ quan chặn tệp, hãy kiểm tra với quản trị viên. Có thể so sánh kết quả `Get-FileHash .\CongThucSTEM-Setup.exe` với SHA256SUMS.txt tải cùng bản RC3.
 3. Mở Word ở chế độ bình thường, tạo tài liệu DOCX trống và chọn thẻ **Công Thức STEM**. Excel và PowerPoint dùng chung thư viện. Nếu thiếu thẻ, kiểm tra File → Options → Add-ins → Manage → COM Add-ins → Go. Xem mục Disabled Items nếu Office báo lỗi tải. Không tắt Trust Center.
 
 Bộ cài ghi vào %LOCALAPPDATA%\LongNgo.CongThucSTEM và đăng ký LongNgo.CongThucSTEM trong HKCU\Software\Classes cùng HKCU\Software\Microsoft\Office\{Word,Excel,PowerPoint}\Addins. Không cần dịch vụ nền, Internet, Node.js hoặc chứng chỉ localhost. Dữ liệu được đóng gói theo phiên bản. Chạy lại bản cài mới để cập nhật cả ba ứng dụng.
@@ -52,7 +53,7 @@ Bộ cài ghi vào %LOCALAPPDATA%\LongNgo.CongThucSTEM và đăng ký LongNgo.Co
 
 Nếu đã chạy phiên thử 0.1, dùng GoCaiDat.cmd trong thư mục **cũ** để dừng đăng ký thử rồi đóng cửa sổ HTTPS. Nếu đã thêm tiện ích web thủ công, gỡ bản thử cũ trong My Add-ins. Chứng chỉ phát triển cũ có thể được dùng chung với dự án khác. Bản RC2 không thay đổi chứng chỉ. Chỉ khi đã xác nhận không còn dự án nào dùng chung, có thể dùng `npx office-addin-dev-certs uninstall` tại thư mục dự án cũ.
 
-Để gỡ RC2, đóng Office và chạy lại **CongThucSTEM-Setup.exe**, chọn **No**, xác nhận **OK**. Chỉ các tệp và mục đăng ký của plugin được gỡ. Giữ lại tập tin cài đặt để dùng khi cần.
+Để gỡ RC3, đóng Office và chạy lại **CongThucSTEM-Setup.exe**, chọn **No**, xác nhận **OK**. Chỉ các tệp và mục đăng ký của plugin được gỡ. Giữ lại tập tin cài đặt để dùng khi cần.
 
 ## Bản web và mã nguồn
 

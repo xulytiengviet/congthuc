@@ -23,7 +23,7 @@ class Web(HTMLParser):
             v=attrs[key]
             u=urlparse(v)
             if u.scheme or u.netloc:
-                assert v in (base,base+'demo.html','https://github.com/xulytiengviet/congthuc/issues','https://appsforoffice.microsoft.com/lib/1/hosted/office.js'),v
+                assert v in ('https://github.com/xulytiengviet/congthuc/releases/download/v1.0.0-rc.3/CongThucSTEM-Setup.exe','https://github.com/xulytiengviet/congthuc/releases/tag/v1.0.0-rc.3',base,base+'demo.html','https://github.com/xulytiengviet/congthuc/issues','https://appsforoffice.microsoft.com/lib/1/hosted/office.js'),v
             else: assert u.path=='' or u.path in expected,v
 for name in ('index.html','demo.html','pane.html'):
     Web().feed((root/name).read_text(encoding='utf8'))

@@ -1,4 +1,4 @@
-"""Smoke-test the web-only deployment. Never open an executable or override browser security."""
+"""Smoke-test the web deployment. Never open an executable or override browser security."""
 import tempfile,datetime,json,os
 from pathlib import Path
 from selenium import webdriver
@@ -19,7 +19,9 @@ try:
         driver.get(url)
         assert driver.current_url==url
         assert 'Công Thức STEM' in driver.title
-        assert not driver.find_elements(By.CSS_SELECTOR,'a[href*=".exe"],a[href*=".zip"],a[href*="/releases"]')
+        links=driver.find_elements(By.CSS_SELECTOR,'a[href*=".exe"],a[href*=".zip"],a[href*="/releases"]')
+        assert [link.get_attribute('href') for link in links]==['https://github.com/xulytiengviet/congthuc/releases/download/v1.0.0-rc.3/CongThucSTEM-Setup.exe','https://github.com/xulytiengviet/congthuc/releases/tag/v1.0.0-rc.3']
+        assert 'chưa ký số' in driver.find_element(By.ID,'desktop').text
         local=Path(folder.name)/"CongThucSTEM.html"
         driver.find_element(By.CSS_SELECTOR,'a[download="CongThucSTEM.html"]').click()
         WebDriverWait(driver,25).until(lambda d:local.exists() and local.read_bytes()==Path(local.name).read_bytes())
