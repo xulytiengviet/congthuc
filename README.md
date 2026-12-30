@@ -2,9 +2,9 @@
 
 **[Dùng bản web](https://xulytiengviet.github.io/congthuc/demo.html)** · [SHA-256](SHA256SUMS.txt) · [Hướng dẫn](https://xulytiengviet.github.io/congthuc/) · [Dùng thử trong trình duyệt](https://xulytiengviet.github.io/congthuc/demo.html)
 
-Tiện ích COM cho Microsoft Office desktop trên Windows 10/11 x86 và x64. Một tệp cài chứa hai DLL đã biên dịch, giao diện Ribbon, 30 phương trình Office Math, 30 ảnh PNG và trình soạn ngoại tuyến. Dùng trên tài khoản Windows hiện tại. Tệp RC2 chưa ký Authenticode. Microsoft Defender không phát hiện mối đe dọa trong EXE của RC2 tại thời điểm quét. Chrome trên Windows cảnh báo hoặc chặn lượt tải từ GitHub Pages. Không bỏ qua cảnh báo và chưa nên cài RC2. Chưa có kết quả Office thật.
+Tiện ích COM cho Microsoft Office desktop trên Windows 10/11 x86 và x64. Một tệp cài chứa hai DLL đã biên dịch, giao diện Ribbon, 30 phương trình Office Math, 30 ảnh PNG và trình soạn ngoại tuyến. Dùng trên tài khoản Windows hiện tại. Tệp RC2 chưa ký Authenticode. Microsoft Defender không phát hiện mối đe dọa trong EXE và hai DLL của RC2 tại thời điểm quét. Chrome trên Windows cảnh báo hoặc chặn lượt tải từ GitHub Pages. Không bỏ qua cảnh báo và chưa nên cài RC2. Chưa có kết quả Office thật.
 
-Phát triển bởi **Long Ngo** · [MIT 2026](LICENSE) · [Báo cáo tổng hợp](RC2-report.json) · [GitHub Releases](https://github.com/xulytiengviet/congthuc/releases)
+Phát triển bởi **Long Ngo** · [MIT 2026](LICENSE) · [Báo cáo tổng hợp](RC2-report.html) · [JSON](RC2-report.json) · [GitHub Releases](https://github.com/xulytiengviet/congthuc/releases)
 
 ## Địa lý
 
@@ -70,7 +70,7 @@ Kiểm tra thêm bằng mắt, sửa phương trình Word, lưu DOCX, XLSX và P
 
 ## Kết quả kiểm nghiệm sau phát hành
 
-- [Microsoft Defender](https://github.com/xulytiengviet/congthuc/actions/runs/52674456663) đã quét EXE với bộ nhận diện 1.469.20.0. Báo cáo gốc audit.json được tạo trước lần quét này.
+- [Microsoft Defender](https://github.com/xulytiengviet/congthuc/actions/runs/52674913805) đã quét EXE và hai DLL với bộ nhận diện 1.469.20.0. Báo cáo gốc audit.json được tạo trước lần quét này.
 - [Google Chrome trên Windows](https://github.com/xulytiengviet/congthuc/actions/runs/52674671417) quan sát lượt tải qua GitHub Pages. Đây không phải chứng nhận của Google, cũng không bảo đảm mọi máy đều nhận cùng kết quả.
 - [Kiểm thử trình duyệt](https://github.com/xulytiengviet/congthuc/actions/runs/52674456469) dùng API Office mô phỏng. Cần chạy kiểm tra trong từng ứng dụng Office desktop để có bằng chứng thực tế.
 

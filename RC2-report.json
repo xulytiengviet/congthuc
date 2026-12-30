@@ -25,8 +25,24 @@
   },
   "authenticode": "UNSIGNED",
   "defender": {
-    "utc": "2026-12-30T03:52:52.4307432Z",
+    "utc": "2026-12-30T03:56:29.4795911Z",
     "files": [
+      {
+        "name": "x86_64.dll",
+        "publisher": null,
+        "timestamp": false,
+        "sha256": "D7F9CD5EF2ED2F2995C65E38EB88F2D340D00FEAB5DD8E3AFE64E797B74B1AE3",
+        "issuer": null,
+        "authenticode": "NotSigned"
+      },
+      {
+        "name": "x86.dll",
+        "publisher": null,
+        "timestamp": false,
+        "sha256": "6A57E0DF8E8B89FB8868D1F8C67F7C77787313116DDE3F2E663C5E8AB2FD9094",
+        "issuer": null,
+        "authenticode": "NotSigned"
+      },
       {
         "name": "CongThucSTEM-Setup.exe",
         "publisher": null,
@@ -62,10 +78,11 @@
   },
   "office_desktop": "NOT_RUN",
   "links": {
-    "defender": "https://github.com/xulytiengviet/congthuc/actions/runs/52674456663",
+    "defender": "https://github.com/xulytiengviet/congthuc/actions/runs/52674913805",
     "browser": "https://github.com/xulytiengviet/congthuc/actions/runs/52674456469",
     "chrome": "https://github.com/xulytiengviet/congthuc/actions/runs/52674671417",
-    "release": "https://github.com/xulytiengviet/congthuc/releases/tag/v1.0.0-rc.2"
+    "release": "https://github.com/xulytiengviet/congthuc/releases/tag/v1.0.0-rc.2",
+    "package": "https://github.com/xulytiengviet/congthuc/actions/runs/52674456523"
   },
-  "report_utc": "2026-12-30T03:56:02.267542+00:00"
+  "report_utc": "2026-12-30T03:57:20.675578+00:00"
 }
