@@ -73,6 +73,12 @@ jobs:
           python windows/audit.py --refresh
           if ($LASTEXITCODE) { throw 'Audit failed' }
           .\windows\verify.ps1 -BuildOutput -RequireSigned:${{ inputs.public_trust && '$true' || '$false' }}
+      - name: Exercise both COM DLLs without Office registration
+        shell: powershell
+        run: |
+          .\windows\test-ribbon.ps1
+          & "$env:WINDIR\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -File .\windows\test-ribbon.ps1
+          if ($LASTEXITCODE) { throw 'x86 COM test failed' }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -89,3 +95,33 @@ jobs:
             SHA256SUMS.txt
             LICENSE
             windows/verify.ps1
+  rc3:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish unsigned Office RC3 after Windows checks'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer-${{ github.run_id }}
+          path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: checks-${{ github.run_id }}
+          path: dist
+      - name: Verify exact package and publish unsigned prerelease
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          hash=$(sha256sum CongThucSTEM-Setup.exe | cut -d' ' -f1)
+          test "$hash" = "$(jq -r '.sha256["CongThucSTEM-Setup.exe"]' audit.json)"
+          jq -e --arg hash "$hash" '.result=="CHECKS_COMPLETED" and .defender=="COMPLETED_EXIT_0" and (.files|length)==3 and any(.files[]; .name=="CongThucSTEM-Setup.exe" and (.sha256|ascii_downcase)==$hash and .authenticode=="NotSigned")' windows-report.json
+          gh release create v1.0.0-rc.3 --target "$GITHUB_SHA" --prerelease \
+            --title 'Công Thức STEM RC3 · Word, Excel, PowerPoint · Chưa ký' --notes-file ../RC3.md \
+            CongThucSTEM-Setup.exe SHA256SUMS.txt windows-report.json audit.json LICENSE windows/verify.ps1

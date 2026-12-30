@@ -171,7 +171,7 @@ static void checkOffice(IDispatch *app){
     if(SUCCEEDED(hr)&&after!=1)hr=E_FAIL;
   }
   WCHAR info[450];
-  StringCchPrintfW(info,450,L"%s %s · %u-bit · RC2\n%s\n%s: %ld → %ld\nHRESULT 0x%08X\n\nChỉ kiểm tra chèn mẫu trong ứng dụng này. Hãy kiểm tra hiển thị và đóng tài liệu thử khi xong.",
+  StringCchPrintfW(info,450,L"%s %s · %u-bit · RC3\n%s\n%s: %ld → %ld\nHRESULT 0x%08X\n\nChỉ kiểm tra chèn mẫu trong ứng dụng này. Hãy kiểm tra hiển thị và đóng tài liệu thử khi xong.",
     host.bstrVal,version.vt==VT_BSTR?version.bstrVal:L"",(unsigned)(sizeof(void*)*8),
     SUCCEEDED(hr)?L"Đạt kiểm tra chèn mẫu":L"Chưa đạt kiểm tra chèn mẫu",word?L"Phương trình":L"Đối tượng",before,after,(unsigned)hr);
   BOOL logged=recordCheck(host.bstrVal,version.vt==VT_BSTR?version.bstrVal:NULL,before,after,hr);
@@ -219,7 +219,7 @@ static COM action(Face *f,DISPID id,REFIID riid,LCID l,WORD flags,DISPPARAMS *pa
   if(id==102&&v){v->vt=VT_BSTR;return ui(f,NULL,&v->bstrVal);}
   if(id==103){checkOffice(f->owner->app);return S_OK;}
   if(id==101){
-    MessageBoxW(NULL,L"Đặt con trỏ trong Word, chọn trang chiếu hoặc ô Excel rồi bấm tên mẫu.\nWord chèn phương trình. Excel và PowerPoint chèn ảnh.\nSoạn công thức mở trình soạn ngoại tuyến để xuất PNG.\n\nLong Ngo · 1.0.0 RC2",TITLE,MB_ICONINFORMATION);
+    MessageBoxW(NULL,L"Đặt con trỏ trong Word, chọn trang chiếu hoặc ô Excel rồi bấm tên mẫu.\nWord chèn phương trình. Excel và PowerPoint chèn ảnh.\nSoạn công thức mở trình soạn ngoại tuyến để xuất PNG.\n\nLong Ngo · 1.0.0 RC3",TITLE,MB_ICONINFORMATION);
     return S_OK;
   }
   if(id==100){

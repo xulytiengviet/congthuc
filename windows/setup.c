@@ -86,7 +86,7 @@ static BOOL files(BOOL remove){
   return TRUE;
 }
 int WINAPI WinMain(HINSTANCE hi,HINSTANCE prev,LPSTR args,int show){
-  int choice=MessageBoxW(NULL,L"Công Thức STEM 1.0.0 RC2 · Long Ngo\n\nYes  —  Cài đặt hoặc cập nhật cho Word, Excel và PowerPoint trên tài khoản này.\nNo  —  Gỡ tiện ích.\nCancel  —  Thoát.\n\nHãy lưu tài liệu và đóng ba ứng dụng Office trước khi tiếp tục.",TITLE,MB_YESNOCANCEL|MB_ICONQUESTION);
+  int choice=MessageBoxW(NULL,L"Công Thức STEM 1.0.0 RC3 · Long Ngo · Chưa ký số\n\nYes  —  Cài đặt hoặc cập nhật cho Word, Excel và PowerPoint trên tài khoản này.\nNo  —  Gỡ tiện ích.\nCancel  —  Thoát.\n\nHãy lưu tài liệu và đóng ba ứng dụng Office trước khi tiếp tục.",TITLE,MB_YESNOCANCEL|MB_ICONQUESTION);
   if(choice!=IDYES&&choice!=IDNO)return 0;
   BOOL remove=choice==IDNO,wide=FALSE;
   if(remove&&MessageBoxW(NULL,L"Gỡ Công Thức STEM khỏi Office?",TITLE,MB_OKCANCEL|MB_DEFBUTTON2)!=IDOK)return 0;
@@ -96,7 +96,7 @@ int WINAPI WinMain(HINSTANCE hi,HINSTANCE prev,LPSTR args,int show){
   if(!remove&&!files(FALSE))goto fail;
   if(!registerView(KEY_WOW64_32KEY,remove)||(wide&&!registerView(KEY_WOW64_64KEY,remove)))goto fail;
   if(remove&&!files(TRUE))goto fail;
-  MessageBoxW(NULL,remove?L"Đã gỡ Công Thức STEM.":L"Đã đăng ký Công Thức STEM. Mở lại Office và chọn thẻ Công Thức STEM.\n\nĐể gỡ, chạy lại tệp này và chọn No.",TITLE,MB_ICONINFORMATION);
+  MessageBoxW(NULL,remove?L"Đã gỡ Công Thức STEM.":L"Đã đăng ký Công Thức STEM. Mở lại Word, Excel và PowerPoint. Trong từng ứng dụng, chọn Công Thức STEM → Kiểm tra Office để thử chèn vào tài liệu mới.\n\nĐể gỡ, chạy lại tệp này và chọn No.",TITLE,MB_ICONINFORMATION);
   return 0;
 fail:
   MessageBoxW(NULL,L"Thao tác chưa hoàn tất. Kiểm tra quyền ghi trong LocalAppData và chính sách COM Add-ins. Hãy chạy lại để sửa hoặc gỡ.",TITLE,MB_ICONERROR);

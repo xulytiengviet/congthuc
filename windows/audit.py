@@ -40,7 +40,7 @@ groups=ET.fromstring(ribbon).findall('.//{*}group')[1:]
 assert len(groups)==5 and all(len(g)==6 for g in groups)
 assert groups[-1].get('label')=='Địa lý'
 assert all((root/n).read_bytes() in exe for n in ('demo.html','app.js','engine.js','style.css'))
-report=dict(version='1.0.0-rc.2',utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),sha256=hashes,
+report=dict(version='1.0.0-rc.3',utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),sha256=hashes,
     tests={'sha256':'PASS','pe_arch_aslr_nx':'PASS','embedded_icons':7,'subjects':5,'omml':30,'png':30,
     'geography_examples':6,'geography_edge_cases':9,'mock_office_hosts':3,'license':'MIT'},
     certificate_table=certs,authenticode='UNSIGNED' if not any(certs.values()) else 'CHECK_WINDOWS_REPORT',
