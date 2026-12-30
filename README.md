@@ -1,43 +1,38 @@
-# Công Thức STEM · 0.1.0 Beta
+# Công Thức STEM · 0.2.0 Beta
 
-Tiện ích Office tiếng Việt của Long Ngo cho giáo viên, sinh viên và người soạn tài liệu khoa học. 24 mẫu, mỗi môn 6 mẫu. Bản thử nghiệm chưa xác nhận trên Office thật.
+**[Tải CongThucSTEM-Setup.exe](https://xulytiengviet.github.io/congthuc/CongThucSTEM-Setup.exe)** · [SHA-256](SHA256SUMS.txt) · [Hướng dẫn](https://xulytiengviet.github.io/congthuc/) · [Dùng thử trong trình duyệt](https://xulytiengviet.github.io/congthuc/demo.html)
 
-**[Tải bộ cài thử và mã nguồn ZIP](https://github.com/xulytiengviet/congthuc/archive/refs/heads/main.zip)** · [Trang hướng dẫn khi Pages hoạt động](https://xulytiengviet.github.io/congthuc/) · [Báo lỗi](https://github.com/xulytiengviet/congthuc/issues)
+Tiện ích COM cho Microsoft Office desktop trên Windows 10/11 x86 và x64. Một tệp cài chứa hai DLL đã biên dịch, giao diện Ribbon, 24 phương trình Office Math, 24 ảnh PNG và trình soạn ngoại tuyến. Dùng trên tài khoản Windows hiện tại. Tệp beta chưa ký Authenticode và chưa được kiểm thử trên Office thật.
 
-## Dùng ngay sau khi giải nén
+## Cài đặt
 
-Mở **index.html** để đọc hướng dẫn hoặc **demo.html** để soạn ngoại tuyến. Chọn môn và mẫu, sửa mã, tải PNG nền trong suốt. Chọn **Lưu mã** để lưu JSON rồi **Mở mã** để tiếp tục chỉnh sửa. Đổi mẫu sẽ thay nội dung hiện tại.
+1. Lưu tài liệu và đóng Word, Excel, PowerPoint. Nếu đã chạy bản 0.1, xem phần chuyển phiên bản bên dưới.
+2. Chạy **CongThucSTEM-Setup.exe** và chọn **Yes** để cài hoặc cập nhật. Nếu Windows hoặc chính sách cơ quan chặn tệp, hãy kiểm tra với quản trị viên. Có thể so sánh kết quả `Get-FileHash .\CongThucSTEM-Setup.exe` với SHA256SUMS.txt.
+3. Mở Word ở chế độ bình thường, tạo tài liệu DOCX trống và chọn thẻ **Công Thức STEM**. Excel và PowerPoint dùng chung thư viện. Nếu thiếu thẻ, kiểm tra File → Options → Add-ins → Manage → COM Add-ins → Go. Xem mục Disabled Items nếu Office báo lỗi tải. Không tắt Trust Center.
 
-| Môn | Cách nhập |
-|---|---|
-| Toán | `x_{1,2} = \frac{−b ± \sqrt{b^2 − 4ac}}{2a}` |
-| Vật lý | `E_k = \frac{1}{2}mv^2` |
-| Hóa học | `Ca(OH)2`, `K4[Fe(CN)6]`, `SO4^{2−}`, `CuSO4·5H2O`, `2H2 + O2 -> 2H2O` |
-| Sinh học | `p = \frac{2N_{AA} + N_{Aa}}{2N}` |
+Bộ cài ghi vào %LOCALAPPDATA%\LongNgo.CongThucSTEM và đăng ký LongNgo.CongThucSTEM trong HKCU\Software\Classes cùng HKCU\Software\Microsoft\Office\{Word,Excel,PowerPoint}\Addins. Không cần dịch vụ nền, Internet, Node.js hoặc chứng chỉ localhost. Dữ liệu được đóng gói theo phiên bản. Chạy lại bản cài mới để cập nhật cả ba ứng dụng.
 
-## Windows · cài thử trên máy cá nhân
+## Sử dụng
 
-1. Cài [Node.js LTS](https://nodejs.org/) kèm npm. Cần Office desktop có hỗ trợ Office.js, Internet để tải thư viện và quyền cài chứng chỉ phát triển trên máy. Đóng tài liệu quan trọng trước khi thử.
-2. Giải nén toàn bộ ZIP, chạy **CaiDat.cmd** và chọn Y. Script chạy npm install, khởi động HTTPS tại localhost cổng 3434 và dùng công cụ phát triển Office của Microsoft. Xem kỹ yêu cầu tin cậy chứng chỉ localhost. Nếu máy do tổ chức quản lý, dùng kênh triển khai được quản trị viên cho phép.
-3. Chờ cửa sổ Cong Thuc HTTPS báo Ready rồi nhấn phím trong cửa sổ cài đặt. Chọn ứng dụng khi công cụ hỏi. Giữ máy chủ mở. Nếu cần chọn cụ thể, chạy `npm run sideload -- --app word` trong thư mục dự án, thay word bằng powerpoint hoặc excel. Nếu đăng ký tự động thất bại, dùng **local.xml** với thư mục mạng theo [hướng dẫn Microsoft](https://learn.microsoft.com/office/dev/add-ins/testing/create-a-network-shared-folder-catalog-for-task-pane-and-content-add-ins) và giữ máy chủ chạy.
-4. Để chạy lại máy chủ, dùng `npm start`. Gỡ đăng ký thử bằng **GoCaiDat.cmd**, đóng cửa sổ máy chủ. Nếu không có dự án khác dùng chung chứng chỉ phát triển, có thể chạy `npx office-addin-dev-certs uninstall` trước khi xóa thư mục. Gỡ thủ công mục trong My Add-ins nếu đã cài theo cách đó.
+- Word → **Toán học → Nghiệm bậc hai**. Dùng Equation để sửa. Văn bản đang chọn có thể bị thay thế.
+- Excel → chọn ô → **Hóa học → Ion sunfat**. Ảnh được nhúng tại vị trí ô, không phải hàm tính.
+- PowerPoint → chọn slide trong chế độ Normal → **Vật lý → Động năng**. Di chuyển và chỉnh kích thước ảnh đã chèn.
+- **Sinh học** có Hardy–Weinberg, tần số alen, quang hợp, hô hấp, mật độ và hiệu suất sinh thái.
+- **Soạn công thức** mở trang HTML cục bộ trong trình duyệt mặc định. Chọn mẫu, sửa cú pháp như `\frac{a}{b}` hoặc Ca(OH)2, lưu JSON hoặc tải PNG rồi chèn qua Insert → Pictures. Nút mẫu chèn trực tiếp, nội dung tùy chỉnh trong trình duyệt cần chèn thủ công. Không tự đồng bộ nội dung tài liệu qua mạng.
 
-## Office trên web và triển khai HTTPS
+## Chuyển từ 0.1 và gỡ
 
-Kiểm tra [pane.html](https://xulytiengviet.github.io/congthuc/pane.html) trước. Nếu lỗi 404, chủ kho chọn Settings → Pages → Deploy from a branch → gh-pages → / (root) → Save. Khi cập nhật, đồng bộ gh-pages từ main. Với máy chủ HTTPS riêng, thay cả URL icon và SourceLocation trong manifest.xml. Không dùng đồng thời hai manifest có cùng ID.
+Nếu đã chạy phiên thử 0.1, dùng GoCaiDat.cmd trong thư mục **cũ** để dừng đăng ký thử rồi đóng cửa sổ HTTPS. Nếu đã thêm tiện ích web thủ công, gỡ bản thử cũ trong My Add-ins. Chứng chỉ phát triển cũ có thể được dùng chung với dự án khác. Bản 0.2 không thay đổi chứng chỉ. Chỉ khi đã xác nhận không còn dự án nào dùng chung, có thể dùng `npx office-addin-dev-certs uninstall` tại thư mục dự án cũ.
 
-Trong Office web mở tài liệu trống ở chế độ chỉnh sửa → Home → Add-ins → More Add-ins → My Add-ins → Upload My Add-in → chọn **manifest.xml** → Upload. Tùy chọn phụ thuộc chính sách tài khoản. Xem [hướng dẫn cài thử](https://learn.microsoft.com/office/dev/add-ins/testing/sideload-office-add-ins-for-testing).
+Để gỡ 0.2, đóng Office và chạy lại **CongThucSTEM-Setup.exe**, chọn **No**, xác nhận **OK**. Chỉ các tệp và mục đăng ký của plugin được gỡ. Giữ lại tập tin cài đặt để dùng khi cần.
 
-- **Word** · Đặt con trỏ, chọn Chèn vào Word. Kiểm tra và chỉnh bằng Equation. Vùng chọn có thể bị thay thế. Chọn chèn ảnh nếu Office từ chối OOXML.
-- **PowerPoint** · Chọn slide, thoát chế độ nhập văn bản rồi chèn PNG.
-- **Excel** · Chọn ô rồi chèn ảnh nổi ở góc ô. Cần ExcelApi 1.9. Ảnh không phải hàm bảng tính.
+## Bản web và mã nguồn
 
-## Giới hạn và kiểm thử
+Office web vẫn có thể dùng [manifest.xml](manifest.xml) qua Upload My Add-in nếu chính sách cho phép. Bản web dùng Office.js và cần Internet. Bản COM dành cho Windows desktop.
 
-Mã nguồn tự viết. Bộ phân tích hỗ trợ một phần cú pháp LaTeX, ký tự Unicode, nhóm {}, căn, phân số và chỉ số. Tối đa 500 ký tự trên một dòng. Chế độ Hóa chỉ tự hạ số sau chữ cái và dấu đóng ngoặc tròn hoặc vuông. Ghi điện tích bằng ^{...}. Chưa có OCR, ma trận, cân bằng phản ứng, kiểm tra khoa học hoặc đọc ngược từ đối tượng Office.
+- windows/addin.c triển khai IDTExtensibility2, IRibbonExtensibility và IDispatch. windows/setup.c cài đặt theo tài khoản.
+- windows/assets.cjs lấy mẫu từ app.js và engine.js để sinh Ribbon XML, Flat OPC và PNG cùng nguồn.
+- Dành cho người biên dịch trên Linux có Python, Node.js, binutils và phông chữ hỗ trợ toán. Chạy `python -m pip install ziglang==0.13.0`, `npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100`, `node check.cjs`, `python windows/build.py`. Các công cụ này chỉ cần khi tự tạo lại bộ cài.
+- Kiểm thử Windows cần thử Word 32/64-bit, lưu và mở lại cả ba loại tài liệu, kiểm tra cập nhật, gỡ và khởi động lại Office.
 
-engine.js tạo cây biểu thức dùng chung cho canvas và OOXML. app.js quản lý giao diện và gọi Office.js. Quyền ReadWriteDocument phục vụ thao tác trên vùng chọn và trang tính. Mã ứng dụng không gửi công thức đến máy chủ. pane.html tải Office.js từ Microsoft. demo.html hoạt động độc lập.
-
-- `node check.cjs` kiểm tra mẫu, đầu vào sai và ba API giả lập, xuất XML từng dòng.
-- `python -m pip install playwright`, `python -m playwright install chromium`, `python test.py` kiểm tra trình duyệt. Chạy trong thư mục dự án.
-- Khi thử Office thật, lưu rồi mở lại DOCX để kiểm tra khả năng sửa phân số, kiểm tra vị trí ảnh trong XLSX và độ rõ khi trình chiếu PPTX.
+Long Ngo · 2026

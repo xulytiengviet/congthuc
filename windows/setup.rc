@@ -1,0 +1,23 @@
+1 24 "app.manifest"
+1 VERSIONINFO
+FILEVERSION 0,2,0,0
+PRODUCTVERSION 0,2,0,0
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "CompanyName","Long Ngo"
+   VALUE "FileDescription","Cong Thuc STEM Office Installer"
+   VALUE "FileVersion","0.2.0"
+   VALUE "ProductName","Cong Thuc STEM"
+   VALUE "ProductVersion","0.2.0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation",0x409,1200
+ END
+END

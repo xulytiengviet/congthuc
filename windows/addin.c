@@ -1,0 +1,181 @@
+#define COBJMACROS
+#define UNICODE
+#define _UNICODE
+#include <windows.h>
+#include <oleauto.h>
+#include <shellapi.h>
+#include <strsafe.h>
+#include "out/samples.h"
+#define TITLE L"Công Thức STEM"
+static const GUID cls={0x87a81e11,0x1525,0x4f72,{0x8b,0x35,0x44,0x76,0x75,0x12,0x68,0x5b}};
+static const GUID ext={0xb65ad801,0xabaf,0x11d0,{0xbb,0x8b,0x00,0xa0,0xc9,0x0f,0x27,0x44}};
+static const GUID rib={0x000c0396,0,0,{0xc0,0,0,0,0,0,0,0x46}};
+static HMODULE module;
+static LONG objects;
+BOOL WINAPI DllMain(HINSTANCE m,DWORD why,LPVOID p){
+  if(why==DLL_PROCESS_ATTACH) module=m;
+  return TRUE;
+}
+static BOOL asset(WCHAR *path,const WCHAR *name){
+  DWORD count=GetModuleFileNameW(module,path,MAX_PATH);
+  if(!count||count>=MAX_PATH)return FALSE;
+  WCHAR *tail=wcsrchr(path,L'\\');
+  return tail && SUCCEEDED(StringCchCopyW(tail+1,MAX_PATH-(tail+1-path),name));
+}
+static BSTR readXML(const WCHAR *name){
+  WCHAR path[MAX_PATH];
+  if(!asset(path,name))return NULL;
+  HANDLE f=CreateFileW(path,GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,0,NULL);
+  if(f==INVALID_HANDLE_VALUE)return NULL;
+  DWORD n=GetFileSize(f,NULL),got=0;
+  char *bytes=n>0&&n<262144?HeapAlloc(GetProcessHeap(),0,n):NULL;
+  BSTR result=NULL;
+  if(bytes&&ReadFile(f,bytes,n,&got,NULL)&&got==n){
+    int size=MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,bytes,n,NULL,0);
+    if(size>0 && (result=SysAllocStringLen(NULL,size)))MultiByteToWideChar(CP_UTF8,0,bytes,n,result,size);
+  }
+  if(bytes)HeapFree(GetProcessHeap(),0,bytes);
+  CloseHandle(f);
+  return result;
+}
+// Office Automation accepts arguments in reverse order.
+static HRESULT invoke(IDispatch *d,WCHAR *name,WORD mode,VARIANT *args,UINT n,VARIANT *out){
+  if(!d)return E_POINTER;
+  DISPID id;
+  HRESULT hr=IDispatch_GetIDsOfNames(d,&IID_NULL,&name,1,LOCALE_USER_DEFAULT,&id);
+  if(FAILED(hr))return hr;
+  DISPPARAMS params={args,NULL,n,0};
+  return IDispatch_Invoke(d,id,&IID_NULL,LOCALE_USER_DEFAULT,mode,&params,out,NULL,NULL);
+}
+static IDispatch *child(IDispatch *d,WCHAR *name){
+  VARIANT v={0};
+  if(SUCCEEDED(invoke(d,name,DISPATCH_PROPERTYGET,NULL,0,&v))&&v.vt==VT_DISPATCH)return v.pdispVal;
+  VariantClear(&v);
+  return NULL;
+}
+static void drop(IDispatch *d){if(d)IDispatch_Release(d);}
+static HRESULT insert(IDispatch *app,int index){
+  WCHAR name[32],path[MAX_PATH];
+  VARIANT host={0},result={0};
+  HRESULT hr=invoke(app,L"Name",DISPATCH_PROPERTYGET,NULL,0,&host);
+  if(FAILED(hr)||host.vt!=VT_BSTR){VariantClear(&host);return E_FAIL;}
+  BOOL word=wcsstr(host.bstrVal,L"Word")!=NULL,excel=wcsstr(host.bstrVal,L"Excel")!=NULL;
+  VariantClear(&host);
+  StringCchPrintfW(name,32,L"ct%d.%s",index,word?L"xml":L"png");
+  if(word){
+    IDispatch *sel=child(app,L"Selection"),*range=child(sel,L"Range");
+    VARIANT xml={.vt=VT_BSTR,.bstrVal=readXML(name)};
+    hr=xml.bstrVal?invoke(range,L"InsertXML",DISPATCH_METHOD,&xml,1,&result):E_FAIL;
+    VariantClear(&xml);drop(range);drop(sel);
+  }else{
+    if(!asset(path,name))return E_FAIL;
+    IDispatch *win=NULL,*view=NULL,*target=NULL,*cell=NULL;
+    float left=48,top=80;
+    if(excel){
+      target=child(app,L"ActiveSheet");cell=child(app,L"ActiveCell");
+      VARIANT x={0},y={0};
+      if(SUCCEEDED(invoke(cell,L"Left",DISPATCH_PROPERTYGET,NULL,0,&x))&&x.vt==VT_R8)left=x.dblVal;
+      if(SUCCEEDED(invoke(cell,L"Top",DISPATCH_PROPERTYGET,NULL,0,&y))&&y.vt==VT_R8)top=y.dblVal;
+      VariantClear(&x);VariantClear(&y);
+    }else{
+      win=child(app,L"ActiveWindow");view=child(win,L"View");target=child(view,L"Slide");
+    }
+    IDispatch *shapes=child(target,L"Shapes");
+    VARIANT a[7]={{.vt=VT_R4,.fltVal=samples[index].h},{.vt=VT_R4,.fltVal=samples[index].w},
+      {.vt=VT_R4,.fltVal=top},{.vt=VT_R4,.fltVal=left},{.vt=VT_I4,.lVal=-1},
+      {.vt=VT_I4,.lVal=0},{.vt=VT_BSTR,.bstrVal=SysAllocString(path)}};
+    hr=invoke(shapes,L"AddPicture",DISPATCH_METHOD,a,7,&result);
+    VariantClear(&a[6]);drop(shapes);drop(cell);drop(target);drop(view);drop(win);
+  }
+  VariantClear(&result);
+  return hr;
+}
+// Two dual interfaces share identity, lifetime and callback dispatch.
+typedef struct Addin Addin;
+typedef struct {const void *vt; Addin *owner;} Face;
+struct Addin {Face connect,ribbon; LONG refs; IDispatch *app;};
+#define COM HRESULT STDMETHODCALLTYPE
+static ULONG STDMETHODCALLTYPE retain(Face *f){return InterlockedIncrement(&f->owner->refs);}
+static ULONG STDMETHODCALLTYPE release(Face *f){
+  Addin *a=f->owner;LONG r=InterlockedDecrement(&a->refs);
+  if(!r){drop(a->app);HeapFree(GetProcessHeap(),0,a);InterlockedDecrement(&objects);}
+  return r;
+}
+static COM query(Face *f,REFIID iid,void **out){
+  if(!out)return E_POINTER;
+  *out=NULL;
+  if(IsEqualGUID(iid,&IID_IUnknown)||IsEqualGUID(iid,&IID_IDispatch)||IsEqualGUID(iid,&ext))*out=&f->owner->connect;
+  else if(IsEqualGUID(iid,&rib))*out=&f->owner->ribbon;
+  else return E_NOINTERFACE;
+  retain(f);return S_OK;
+}
+static COM count(Face *f,UINT *n){*n=0;return S_OK;}
+static COM typeinfo(Face *f,UINT i,LCID l,ITypeInfo **p){return DISP_E_BADINDEX;}
+static COM names(Face *f,REFIID id,LPOLESTR *n,UINT size,LCID l,DISPID *out){
+  if(size!=1)return DISP_E_UNKNOWNNAME;
+  *out=DISPID_UNKNOWN;
+  if(!_wcsicmp(*n,L"OpenEditor"))*out=100;
+  if(!_wcsicmp(*n,L"AboutStem"))*out=101;
+  if(!_wcsicmp(*n,L"GetCustomUI"))*out=102;
+  for(int i=0;i<ARRAYSIZE(samples);i++)if(!_wcsicmp(*n,samples[i].name))*out=200+i;
+  return *out==DISPID_UNKNOWN?DISP_E_UNKNOWNNAME:S_OK;
+}
+static COM ui(Face *f,BSTR id,BSTR *out){
+  if(!out)return E_POINTER;
+  *out=readXML(L"ribbon.xml");return *out?S_OK:E_FAIL;
+}
+static COM action(Face *f,DISPID id,REFIID riid,LCID l,WORD flags,DISPPARAMS *params,VARIANT *v,EXCEPINFO *ex,UINT *arg){
+  if(v)VariantInit(v);
+  if(id==102&&v){v->vt=VT_BSTR;return ui(f,NULL,&v->bstrVal);}
+  if(id==101){
+    MessageBoxW(NULL,L"Đặt con trỏ trong Word, chọn trang chiếu hoặc ô Excel rồi bấm tên mẫu.\nWord chèn phương trình. Excel và PowerPoint chèn ảnh.\nSoạn công thức mở trình soạn ngoại tuyến để xuất PNG.\n\nLong Ngo · 0.2.0 Beta",TITLE,MB_ICONINFORMATION);
+    return S_OK;
+  }
+  if(id==100){
+    WCHAR path[MAX_PATH];
+    if(!asset(path,L"demo.html")||(INT_PTR)ShellExecuteW(NULL,L"open",path,NULL,NULL,SW_SHOWNORMAL)<=32)
+      MessageBoxW(NULL,L"Không mở được trình soạn ngoại tuyến. Hãy kiểm tra trình duyệt mặc định.",TITLE,MB_ICONWARNING);
+    return S_OK;
+  }
+  if(id<200||id>=200+ARRAYSIZE(samples))return DISP_E_MEMBERNOTFOUND;
+  HRESULT hr=insert(f->owner->app,id-200);
+  if(FAILED(hr)){
+    WCHAR tip[240];StringCchPrintfW(tip,240,L"Không chèn được mẫu (0x%08X). Hãy chọn vị trí có thể chỉnh sửa hoặc dùng Soạn công thức để tải PNG.",(unsigned)hr);
+    MessageBoxW(NULL,tip,TITLE,MB_ICONWARNING);
+  }
+  return S_OK;
+}
+static COM onConnect(Face *f,IDispatch *app,LONG mode,IDispatch *obj,SAFEARRAY **custom){
+  if(!app)return E_POINTER;
+  IDispatch_AddRef(app);drop(f->owner->app);f->owner->app=app;return S_OK;
+}
+static COM disconnect(Face *f,LONG mode,SAFEARRAY **custom){
+  IDispatch *d=f->owner->app;f->owner->app=NULL;drop(d);return S_OK;
+}
+static COM event(Face *f,SAFEARRAY **custom){return S_OK;}
+static const void *const connectionVT[]={query,retain,release,count,typeinfo,names,action,onConnect,disconnect,event,event,event};
+static const void *const ribbonVT[]={query,retain,release,count,typeinfo,names,action,ui};
+static ULONG STDMETHODCALLTYPE factoryRef(IClassFactory *p){return 2;}
+static ULONG STDMETHODCALLTYPE factoryDrop(IClassFactory *p){return 1;}
+static COM factoryQuery(IClassFactory *p,REFIID iid,void **out){
+  if(!out)return E_POINTER;
+  *out=NULL;
+  if(!IsEqualGUID(iid,&IID_IUnknown)&&!IsEqualGUID(iid,&IID_IClassFactory))return E_NOINTERFACE;
+  *out=p;return S_OK;
+}
+static COM create(IClassFactory *p,IUnknown *outer,REFIID iid,void **out){
+  if(outer)return CLASS_E_NOAGGREGATION;
+  Addin *a=HeapAlloc(GetProcessHeap(),HEAP_ZERO_MEMORY,sizeof(*a));
+  if(!a)return E_OUTOFMEMORY;
+  InterlockedIncrement(&objects);
+  a->refs=1;a->connect=(Face){connectionVT,a};a->ribbon=(Face){ribbonVT,a};
+  HRESULT hr=query(&a->connect,iid,out);release(&a->connect);return hr;
+}
+static COM lock(IClassFactory *p,BOOL on){InterlockedExchangeAdd(&objects,on?1:-1);return S_OK;}
+static IClassFactoryVtbl factoryVT={factoryQuery,factoryRef,factoryDrop,create,lock};
+static IClassFactory factory={&factoryVT};
+STDAPI DllGetClassObject(REFCLSID id,REFIID iid,void **out){
+  if(!IsEqualGUID(id,&cls))return CLASS_E_CLASSNOTAVAILABLE;
+  return factoryQuery(&factory,iid,out);
+}
+STDAPI DllCanUnloadNow(void){return objects?S_FALSE:S_OK;}

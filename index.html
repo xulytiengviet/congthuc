@@ -1,26 +1,26 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Công Thức STEM · Soạn công thức cho Microsoft Office</title><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.png"></head>
-<body><nav><strong><i>∑</i> Công Thức</strong><a href="#setup">Cài đặt</a> · <a href="#guide">Hướng dẫn</a> · <a href="https://github.com/xulytiengviet/congthuc">GitHub ↗</a></nav>
+<body><nav><strong><i>∑</i> Công Thức STEM</strong><a href="#setup">Cài đặt</a> · <a href="#guide">Hướng dẫn</a> · <a href="https://github.com/xulytiengviet/congthuc">GitHub ↗</a></nav>
 <div class="wrap">
 <div class="hero">
-<div><small>MICROSOFT OFFICE &nbsp; / &nbsp; BETA 0.1</small>
-<h1>Soạn công thức<br><em>cho bốn môn.</em></h1>
-<p>Chọn mẫu Toán, Vật lý, Hóa học hoặc Sinh học. Sửa ký hiệu và xem kết quả ngay trước khi đưa vào tài liệu.</p>
-<a class="btn primary" href="manifest.xml" download>Tải manifest.xml ↓</a>
+<div><small>MICROSOFT OFFICE &nbsp; / &nbsp; BETA 0.2</small>
+<h1>Công Thức STEM<br><em>ngay trong Office.</em></h1>
+<p>Một thẻ Ribbon cho Word, Excel và PowerPoint. Chèn 24 mẫu Toán, Vật lý, Hóa học và Sinh học ngay cả khi ngoại tuyến.</p>
+<a class="btn primary" href="CongThucSTEM-Setup.exe" download>Tải bộ cài Windows ↓</a>
 <a class="btn" href="demo.html">Mở trình soạn thảo ↗</a>
-<p><small>Dùng thử ngay trên trang. Để chèn trực tiếp, hãy <a href="#setup">cài tiện ích</a> trong Office.</small></p></div>
+<p><small>Office 32-bit và 64-bit · Windows 10/11 · Beta chưa ký<br><a href="SHA256SUMS.txt">Kiểm tra SHA-256</a> · <a href="#setup">Hướng dẫn cài</a></small></p></div>
 <iframe src="demo.html" title="Thử soạn công thức trực tiếp"></iframe></div>
-<section id="setup"><h2>Cài Công Thức STEM</h2>
-<p>Cần Internet để mở tiện ích trong Office. Hãy thử trên tài liệu trống trước. Bản beta yêu cầu quyền đọc và ghi tài liệu để chèn nội dung và đặt ảnh tại ô đang chọn.</p>
-<p><b>Chạy thử cục bộ trên Windows</b> · Tải ZIP mã nguồn, giải nén và cài Node.js LTS. Mở <code>CaiDat.cmd</code> để cài thư viện và tạo chứng chỉ HTTPS phát triển. Khi cửa sổ máy chủ báo Ready, quay lại cửa sổ cài và nhấn phím bất kỳ. Xem README để gỡ cài đặt.</p><div class="cards">
-<article><h3>01 · Chuẩn bị</h3>Tải <a href="manifest.xml" download>manifest.xml</a>. Nếu trình duyệt hiện mã XML, dùng Ctrl+S và giữ đuôi .xml. Mở thử <a href="https://xulytiengviet.github.io/congthuc/pane.html">trang nguồn</a>. Nếu thấy 404, dùng bản trình duyệt hoặc triển khai HTTPS theo README trước khi cài.</article>
-<article><h3>02 · Office trên web</h3>Mở tài liệu ở chế độ chỉnh sửa. Vào Home → Add-ins → More Add-ins → My Add-ins → Upload My Add-in. Chọn manifest.xml rồi Upload. Nếu tổ chức ẩn tùy chọn này, liên hệ quản trị viên.</article>
-<article><h3>03 · Windows</h3>Đặt manifest trong thư mục mạng riêng đáng tin cậy. Vào File → Options → Trust Center → Trust Center Settings → Trusted Add-in Catalogs. Nhập đường dẫn UNC, chọn Add catalog và Show in Menu. Mở lại Office, vào My Add-ins → Shared Folder, chọn Công Thức STEM rồi Add.</article>
-</div><p><a href="https://learn.microsoft.com/office/dev/add-ins/testing/sideload-office-add-ins-for-testing">Cài thử trên web</a> · <a href="https://learn.microsoft.com/office/dev/add-ins/testing/create-a-network-shared-folder-catalog-for-task-pane-and-content-add-ins">Thiết lập thư mục Windows</a> · <a href="https://github.com/xulytiengviet/congthuc/archive/refs/heads/main.zip">Mã nguồn ZIP</a></p></section>
-<section id="guide"><h2>Từ công thức đến tài liệu</h2>
-<div class="cards"><article><h3>Word</h3>Đặt con trỏ tại vị trí cần chèn. Chọn mẫu, sửa mã rồi bấm Chèn vào Word. Nhấp vào phương trình để sửa bằng Equation. Nếu Word từ chối OMML, chọn chèn ảnh. Nội dung đang bôi đen có thể bị thay thế.</article>
-<article><h3>PowerPoint</h3>Chọn trang chiếu, thoát chế độ gõ chữ và bấm Chèn vào PowerPoint. Kéo ảnh đến vị trí mong muốn. Lưu mã JSON trước khi đóng để có thể sửa, chèn lại và xóa ảnh cũ.</article>
-<article><h3>Excel</h3>Chọn một ô rồi bấm Chèn vào Excel. Ảnh nằm trên trang tính tại góc ô, không tham gia tính toán. Cần ExcelApi 1.9 trở lên. Nếu thiếu hỗ trợ, tải PNG rồi dùng Insert → Pictures.</article></div>
-<ol><li><b>Toán</b> · Gõ <code>\frac{1}{\sqrt{x^2 + 1}}</code> để lồng căn và phân số.</li>
+<section id="setup"><h2>Cài một lần cho ba ứng dụng</h2>
+<div class="cards">
+<article><h3>01 · Tải bộ cài</h3>Lưu tài liệu, đóng Word, Excel và PowerPoint. Tải <a href="CongThucSTEM-Setup.exe" download>CongThucSTEM-Setup.exe</a>. Tệp đã chứa cả hai DLL và thư viện mẫu.</article>
+<article><h3>02 · Chọn Yes</h3>Chạy tệp và chọn Yes để cài hoặc cập nhật cho tài khoản hiện tại. Không cần máy chủ, Node.js hay chứng chỉ phát triển.</article>
+<article><h3>03 · Mở Office</h3>Chọn thẻ <b>Công Thức STEM</b> trên Ribbon. Đặt con trỏ trong tài liệu và bấm tên một mẫu để chèn. Muốn gỡ, đóng Office, chạy lại bộ cài và chọn No rồi OK.</article>
+</div><p>Bản beta chưa ký và chưa thử trên Office thật. Nếu từng chạy bản 0.1, xem <a href="https://github.com/xulytiengviet/congthuc#chuyển-từ-01-và-gỡ">cách dừng bản cũ</a>. <a href="https://github.com/xulytiengviet/congthuc/archive/refs/heads/main.zip">Tải mã nguồn ZIP</a>.</p>
+<details><summary>Office trên web</summary>Với tài khoản hỗ trợ, tải <a href="manifest.xml" download>manifest.xml</a> và dùng My Add-ins → Upload My Add-in. Phiên bản này cần Internet và dùng bảng tác vụ.</details></section>
+<section id="guide"><h2>Chèn mẫu từ thanh Ribbon</h2>
+<div class="cards"><article><h3>Word</h3>Đặt con trỏ trong DOCX. Chọn Toán học → Nghiệm bậc hai. Nhấp vào phương trình để sửa trong Equation. Nội dung bôi đen có thể bị thay thế.</article>
+<article><h3>PowerPoint</h3>Chọn trang chiếu ở chế độ Normal, bấm Vật lý → Động năng. Kéo ảnh PNG đến vị trí mong muốn.</article>
+<article><h3>Excel</h3>Chọn ô rồi bấm Hóa học → Ion sunfat. Ảnh được nhúng tại vị trí ô và không tham gia tính toán.</article></div>
+<h2>Tự soạn công thức</h2><p>Bấm Soạn công thức để mở trình soạn ngoại tuyến trong trình duyệt. Sửa mã, tải PNG rồi dùng Insert → Pictures. Lưu JSON để chỉnh sửa sau.</p><ol><li><b>Toán</b> · Gõ <code>\frac{1}{\sqrt{x^2 + 1}}</code> để lồng căn và phân số.</li>
 <li><b>Vật lý</b> · Gõ <code>F = G\frac{m_1 m_2}{r^2}</code>. Dùng bảng ký hiệu để thêm Δ, λ hoặc Ω.</li>
 <li><b>Hóa học</b> · Gõ <code>Ca(OH)2</code>, <code>SO4^{2−}</code> hoặc <code>2H2 + O2 -&gt; 2H2O</code>. Kiểm tra hệ số phản ứng trước khi chèn.</li>
 <li><b>Sinh học</b> · Chọn Tần số alen, sửa các chỉ số <code>N_{AA}</code> và <code>N_{Aa}</code> theo ký hiệu của bài.</li></ol>
