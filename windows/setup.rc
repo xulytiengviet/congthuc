@@ -1,7 +1,8 @@
+101 ICON "stem.ico"
 1 24 "app.manifest"
 1 VERSIONINFO
-FILEVERSION 0,2,0,0
-PRODUCTVERSION 0,2,0,0
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
 FILEOS 0x40004
 FILETYPE 1
 BEGIN
@@ -10,10 +11,10 @@ BEGIN
   BLOCK "040904B0"
   BEGIN
    VALUE "CompanyName","Long Ngo"
-   VALUE "FileDescription","Cong Thuc STEM Office Installer"
-   VALUE "FileVersion","0.2.0"
+   VALUE "FileDescription","Cong Thuc STEM - Office Setup RC1"
+   VALUE "FileVersion","1.0.0 RC1"
    VALUE "ProductName","Cong Thuc STEM"
-   VALUE "ProductVersion","0.2.0"
+   VALUE "ProductVersion","1.0.0 RC1"
   END
  END
  BLOCK "VarFileInfo"
