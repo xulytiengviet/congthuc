@@ -1,3 +1,5 @@
 node_modules/
 *.log
 windows/out/
+__pycache__/
+windows-report.json

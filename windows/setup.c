@@ -57,7 +57,7 @@ static BOOL registerView(REGSAM view,BOOL remove){
     !value(view,CLKEY L"\\InprocServer32",L"ThreadingModel",L"Apartment"))return FALSE;
   for(int i=0;i<ARRAYSIZE(hosts);i++){
     if(!value(view,hosts[i],L"FriendlyName",TITLE)||
-       !value(view,hosts[i],L"Description",L"Công thức Toán, Vật lý, Hóa học và Sinh học")||
+       !value(view,hosts[i],L"Description",L"Công thức Toán, Vật lý, Hóa học, Sinh học và Địa lý")||
        !value(view,hosts[i],L"LoadBehavior",NULL))return FALSE;
   }
   return TRUE;
@@ -86,7 +86,7 @@ static BOOL files(BOOL remove){
   return TRUE;
 }
 int WINAPI WinMain(HINSTANCE hi,HINSTANCE prev,LPSTR args,int show){
-  int choice=MessageBoxW(NULL,L"Công Thức STEM 1.0.0 RC1 · Long Ngo\n\nYes  —  Cài đặt hoặc cập nhật cho Word, Excel và PowerPoint trên tài khoản này.\nNo  —  Gỡ tiện ích.\nCancel  —  Thoát.\n\nHãy lưu tài liệu và đóng ba ứng dụng Office trước khi tiếp tục.",TITLE,MB_YESNOCANCEL|MB_ICONQUESTION);
+  int choice=MessageBoxW(NULL,L"Công Thức STEM 1.0.0 RC2 · Long Ngo\n\nYes  —  Cài đặt hoặc cập nhật cho Word, Excel và PowerPoint trên tài khoản này.\nNo  —  Gỡ tiện ích.\nCancel  —  Thoát.\n\nHãy lưu tài liệu và đóng ba ứng dụng Office trước khi tiếp tục.",TITLE,MB_YESNOCANCEL|MB_ICONQUESTION);
   if(choice!=IDYES&&choice!=IDNO)return 0;
   BOOL remove=choice==IDNO,wide=FALSE;
   if(remove&&MessageBoxW(NULL,L"Gỡ Công Thức STEM khỏi Office?",TITLE,MB_OKCANCEL|MB_DEFBUTTON2)!=IDOK)return 0;

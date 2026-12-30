@@ -21,7 +21,7 @@ with sync_playwright() as pw:
       return wordXML(tree,t==="Hóa")
     })''')
     for x in xmls: ET.fromstring(x)
-    assert len(xmls)==24 and '<m:rad>' in xmls[0] and '<m:sSubSup>' in xmls[14]
+    assert len(xmls)==30 and '<m:rad>' in xmls[0] and '<m:sSubSup>' in xmls[14]
     assert p.evaluate("JSON.stringify(parse('2Ca(OH)2',true))")== '["2","C","a","(","O","H",{"base":")","sub":["2"]}]'
     for bad in ['','x^','x^{','x_1_2',r'\bad','a}']:
         p.fill('#src',bad)
@@ -48,5 +48,5 @@ with sync_playwright() as pw:
         else: assert data.startswith('iVBOR') and mode=='png'
         p.unroute('**/office.js')
     assert not errors,errors
-    print('PASS: 24 samples, 6 invalid inputs, chemistry, JSON, PNG, 3 mock hosts, responsive layouts.')
+    print('PASS: 30 samples, 6 invalid inputs, chemistry, JSON, PNG, 3 mock hosts, responsive layouts.')
     browser.close()

@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0-rc.2",
+  "utc": "2026-12-30T03:52:03.404576+00:00",
+  "sha256": {
+    "CongThucSTEM-Setup.exe": "6cfa91c78d838cb6a26a8558387c61320f068be580d4708944f8eacd5fb5cd81",
+    "x86.dll": "6a57e0df8e8b89fb8868d1f8c67f7c77787313116dde3f2e663c5e8ab2fd9094",
+    "x86_64.dll": "d7f9cd5ef2ed2f2995c65e38eb88f2d340d00feab5dd8e3afe64e797b74b1ae3"
+  },
+  "tests": {
+    "sha256": "PASS",
+    "pe_arch_aslr_nx": "PASS",
+    "embedded_icons": 7,
+    "subjects": 5,
+    "omml": 30,
+    "png": 30,
+    "geography_examples": 6,
+    "geography_edge_cases": 9,
+    "mock_office_hosts": 3,
+    "license": "MIT"
+  },
+  "certificate_table": {
+    "CongThucSTEM-Setup.exe": false,
+    "x86.dll": false,
+    "x86_64.dll": false
+  },
+  "authenticode": "UNSIGNED",
+  "defender": "NOT_RUN",
+  "chrome_safe_browsing": "NOT_RUN",
+  "office_desktop": "NOT_RUN"
+}

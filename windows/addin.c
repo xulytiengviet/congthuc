@@ -3,6 +3,7 @@
 #define _UNICODE
 #include <windows.h>
 #include <oleauto.h>
+#include <wincrypt.h>
 #include <shellapi.h>
 #include <strsafe.h>
 #include "out/samples.h"
@@ -109,8 +110,43 @@ static LONG itemCount(IDispatch *target,BOOL word){
      SUCCEEDED(VariantChangeType(&n,&n,0,VT_I4)))result=n.lVal;
   VariantClear(&n);drop(items);return result;
 }
+// Local test evidence. No document text or user identifiers are collected.
+static BOOL recordCheck(const WCHAR *host,const WCHAR *version,LONG before,LONG after,HRESULT hr){
+  WCHAR dll[MAX_PATH],path[MAX_PATH],leaf[64];
+  if(!GetModuleFileNameW(module,dll,MAX_PATH))return FALSE;
+  HANDLE file=CreateFileW(dll,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_DELETE,NULL,OPEN_EXISTING,0,NULL);
+  if(file==INVALID_HANDLE_VALUE)return FALSE;
+  DWORD size=GetFileSize(file,NULL),got=0,len=32;
+  BYTE hash[32],*data=size>0&&size<=4194304?HeapAlloc(GetProcessHeap(),0,size):NULL;
+  BOOL ok=data&&ReadFile(file,data,size,&got,NULL)&&got==size&&
+    CryptHashCertificate2(L"SHA256",0,NULL,data,size,hash,&len)&&len==32;
+  CloseHandle(file);
+  if(data)HeapFree(GetProcessHeap(),0,data);
+  if(!ok)return FALSE;
+  char hex[65],line[640],ver[40]="unknown";
+  for(int i=0;i<32;i++)StringCchPrintfA(hex+2*i,3,"%02x",(unsigned)hash[i]);
+  if(version&&wcslen(version)<32&&wcsspn(version,L"0123456789.")==wcslen(version))
+    WideCharToMultiByte(CP_UTF8,0,version,-1,ver,sizeof(ver),NULL,NULL);
+  SYSTEMTIME st;GetSystemTime(&st);
+  const char *app=wcsstr(host,L"Word")?"Word":wcsstr(host,L"Excel")?"Excel":"PowerPoint";
+  if(FAILED(StringCchPrintfA(line,sizeof(line),
+    "{\"host\":\"%s\",\"version\":\"%s\",\"bits\":%u,\"utc\":\"%04u-%02u-%02uT%02u:%02u:%02uZ\",\"sample\":24,\"before\":%ld,\"after\":%ld,\"hresult\":\"0x%08X\",\"dll_sha256\":\"%s\",\"passed\":%s}\n",
+    app,ver,(unsigned)(sizeof(void*)*8),st.wYear,st.wMonth,st.wDay,st.wHour,st.wMinute,st.wSecond,
+    before,after,(unsigned)hr,hex,SUCCEEDED(hr)?"true":"false")))return FALSE;
+  StringCchPrintfW(leaf,64,L"office-%S.json",app);
+  if(!asset(path,leaf))return FALSE;
+  WCHAR tmp[MAX_PATH];
+  if(FAILED(StringCchPrintfW(tmp,MAX_PATH,L"%s.%lu.tmp",path,GetCurrentProcessId())))return FALSE;
+  file=CreateFileW(tmp,GENERIC_WRITE,0,NULL,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,NULL);
+  if(file==INVALID_HANDLE_VALUE)return FALSE;
+  size=lstrlenA(line);
+  ok=WriteFile(file,line,size,&got,NULL)&&got==size;
+  CloseHandle(file);
+  if(!ok||!MoveFileExW(tmp,path,MOVEFILE_REPLACE_EXISTING)){DeleteFileW(tmp);return FALSE;}
+  return TRUE;
+}
 static void checkOffice(IDispatch *app){
-  if(MessageBoxW(NULL,L"Tạo tài liệu mới để thử chèn một mẫu? Tài liệu thử sẽ để mở cho bạn kiểm tra. Không tự lưu hay gửi dữ liệu.",TITLE,MB_OKCANCEL|MB_ICONQUESTION)!=IDOK)return;
+  if(MessageBoxW(NULL,L"Thử chèn tọa độ trong tài liệu mới và ghi kết quả JSON cục bộ? Không lưu tài liệu hay gửi dữ liệu.",TITLE,MB_OKCANCEL|MB_ICONQUESTION)!=IDOK)return;
   VARIANT host={0},version={0};
   HRESULT hr=invoke(app,L"Name",DISPATCH_PROPERTYGET,NULL,0,&host);
   if(FAILED(hr)||host.vt!=VT_BSTR){VariantClear(&host);MessageBoxW(NULL,L"Không đọc được tên ứng dụng Office.",TITLE,MB_ICONWARNING);return;}
@@ -130,14 +166,16 @@ static void checkOffice(IDispatch *app){
   LONG before=itemCount(target,word),after=-1;
   if(before!=0||(word&&!range)){if(SUCCEEDED(hr))hr=E_FAIL;}
   else{
-    hr=insert(app,0,word?range:target);
+    hr=insert(app,24,word?range:target);
     after=itemCount(target,word);
     if(SUCCEEDED(hr)&&after!=1)hr=E_FAIL;
   }
   WCHAR info[450];
-  StringCchPrintfW(info,450,L"%s %s · %u-bit · RC1\n%s\n%s: %ld → %ld\nHRESULT 0x%08X\n\nChỉ kiểm tra chèn mẫu trong ứng dụng này. Hãy kiểm tra hiển thị và đóng tài liệu thử khi xong.",
+  StringCchPrintfW(info,450,L"%s %s · %u-bit · RC2\n%s\n%s: %ld → %ld\nHRESULT 0x%08X\n\nChỉ kiểm tra chèn mẫu trong ứng dụng này. Hãy kiểm tra hiển thị và đóng tài liệu thử khi xong.",
     host.bstrVal,version.vt==VT_BSTR?version.bstrVal:L"",(unsigned)(sizeof(void*)*8),
     SUCCEEDED(hr)?L"Đạt kiểm tra chèn mẫu":L"Chưa đạt kiểm tra chèn mẫu",word?L"Phương trình":L"Đối tượng",before,after,(unsigned)hr);
+  BOOL logged=recordCheck(host.bstrVal,version.vt==VT_BSTR?version.bstrVal:NULL,before,after,hr);
+  StringCchCatW(info,450,logged?L"\nĐã ghi JSON trong %LOCALAPPDATA%\\LongNgo.CongThucSTEM.":L"\nKhông ghi được JSON.");
   drop(range);drop(target);drop(slides);drop(doc);drop(collection);VariantClear(&version);VariantClear(&host);
   MessageBoxW(NULL,info,TITLE,SUCCEEDED(hr)?MB_ICONINFORMATION:MB_ICONWARNING);
 }
@@ -181,7 +219,7 @@ static COM action(Face *f,DISPID id,REFIID riid,LCID l,WORD flags,DISPPARAMS *pa
   if(id==102&&v){v->vt=VT_BSTR;return ui(f,NULL,&v->bstrVal);}
   if(id==103){checkOffice(f->owner->app);return S_OK;}
   if(id==101){
-    MessageBoxW(NULL,L"Đặt con trỏ trong Word, chọn trang chiếu hoặc ô Excel rồi bấm tên mẫu.\nWord chèn phương trình. Excel và PowerPoint chèn ảnh.\nSoạn công thức mở trình soạn ngoại tuyến để xuất PNG.\n\nLong Ngo · 1.0.0 RC1",TITLE,MB_ICONINFORMATION);
+    MessageBoxW(NULL,L"Đặt con trỏ trong Word, chọn trang chiếu hoặc ô Excel rồi bấm tên mẫu.\nWord chèn phương trình. Excel và PowerPoint chèn ảnh.\nSoạn công thức mở trình soạn ngoại tuyến để xuất PNG.\n\nLong Ngo · 1.0.0 RC2",TITLE,MB_ICONINFORMATION);
     return S_OK;
   }
   if(id==100){

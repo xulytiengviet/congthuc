@@ -13,7 +13,7 @@ for(const [i,[subject,title,code]] of samples.entries()){
   const id='ct'+i
   fs.writeFileSync(out+id+'.png',canvas.toBuffer('image/png'))
   fs.writeFileSync(out+id+'.xml',wordXML(tree,chem))
-  if(i%6===0)ribbon+='<group id="g'+i+'" label="'+['Toán học','Vật lý','Hóa học','Sinh học'][i/6]+'">'
+  if(i%6===0)ribbon+='<group id="g'+i+'" label="'+['Toán học','Vật lý','Hóa học','Sinh học','Địa lý'][i/6]+'">'
   ribbon+='<button id="'+id+'" label="'+title+'" screentip="'+code.replaceAll('&','&amp;').replaceAll('<','&lt;')+'" onAction="Stem'+i+'"/>'
   if(i%6===5)ribbon+='</group>'
   callbacks.push('{L"Stem'+i+'",'+Math.round(canvas.width/4)+','+Math.round(canvas.height/4)+'}')
@@ -22,6 +22,7 @@ ribbon+='</tab></tabs></ribbon></customUI>'
 fs.writeFileSync(out+'ribbon.xml',ribbon)
 fs.writeFileSync(out+'samples.h','static const struct {const WCHAR *name; int w,h;} samples[]={\n'+callbacks.join(',\n')+'\n};\n')
 for(const name of ['demo.html','engine.js','app.js','style.css'])fs.copyFileSync(name,out+name)
+fs.copyFileSync('LICENSE',out+'LICENSE.txt')
 // Win32 icon resource. Each size is drawn on its own pixel grid.
 const sizes=[16,24,32,48,64,128,256]
 const entries=Buffer.alloc(6+16*sizes.length)

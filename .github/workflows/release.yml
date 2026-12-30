@@ -1,0 +1,35 @@
+name: Publish reviewed RC2
+on:
+  push:
+    branches: [main]
+    paths: ['release-rc2.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: release-congthuc-rc2
+jobs:
+  prerelease:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the exact approved candidate
+        run: |
+          set -euo pipefail
+          hash=$(jq -er .sha256 release-rc2.json)
+          test "$hash" = "$(jq -er '.sha256["CongThucSTEM-Setup.exe"]' audit.json)"
+          echo "$hash  CongThucSTEM-Setup.exe" | sha256sum -c -
+          test "$hash" = "$(head -1 SHA256SUMS.txt | cut -d' ' -f1)"
+          node check.cjs >/dev/null
+      - name: Create immutable candidate tag and upload assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v1.0.0-rc.2 --target "$GITHUB_SHA" --prerelease \
+            --title 'Công Thức STEM 1.0 RC2 · Địa lý' --notes-file RELEASE.md \
+            CongThucSTEM-Setup.exe SHA256SUMS.txt audit.json LICENSE

@@ -1,8 +1,25 @@
-# Công Thức STEM · 1.0.0 RC1
+# Công Thức STEM · 1.0.0 RC2
 
 **[Tải CongThucSTEM-Setup.exe](https://xulytiengviet.github.io/congthuc/CongThucSTEM-Setup.exe)** · [SHA-256](SHA256SUMS.txt) · [Hướng dẫn](https://xulytiengviet.github.io/congthuc/) · [Dùng thử trong trình duyệt](https://xulytiengviet.github.io/congthuc/demo.html)
 
-Tiện ích COM cho Microsoft Office desktop trên Windows 10/11 x86 và x64. Một tệp cài chứa hai DLL đã biên dịch, giao diện Ribbon, 24 phương trình Office Math, 24 ảnh PNG và trình soạn ngoại tuyến. Dùng trên tài khoản Windows hiện tại. Tệp RC1 chưa ký Authenticode. Chưa có kết quả chạy trên Office thật hoặc báo cáo quét Defender được xác nhận.
+Tiện ích COM cho Microsoft Office desktop trên Windows 10/11 x86 và x64. Một tệp cài chứa hai DLL đã biên dịch, giao diện Ribbon, 30 phương trình Office Math, 30 ảnh PNG và trình soạn ngoại tuyến. Dùng trên tài khoản Windows hiện tại. Tệp RC2 chưa ký Authenticode. Chưa có kết quả chạy trên Office thật hoặc báo cáo quét Defender được xác nhận.
+
+Phát triển bởi **Long Ngo** · [MIT 2026](LICENSE) · [Báo cáo kiểm nghiệm](audit.json) · [GitHub Releases](https://github.com/xulytiengviet/congthuc/releases)
+
+## Địa lý
+
+Mở thẻ Địa lý của trình soạn ngoại tuyến hoặc bản web. Gõ các số cách nhau bằng khoảng trắng. Có thể dùng dấu phẩy thập phân. Các nút trên Ribbon chèn công thức gốc. Ô tính thử chỉ hiển thị kết quả số.
+
+| Dạng bài | Dữ liệu mẫu | Kết quả |
+|---|---|---|
+| Độ, phút, giây, dấu k | 10 15 30 1 | 10,25833333° |
+| Khoảng cách phẳng x₁ y₁ x₂ y₂ (m) | 500000 1100000 503000 1104000 | 5 000 m |
+| Mẫu số tỷ lệ theo độ dài thực và bản đồ cùng đơn vị | 200000 4 | 1 : 50 000 |
+| Khoảng cách theo cm trên bản đồ và mẫu số | 4 50000 | 2 km |
+| Nhiệt độ trung bình các thời điểm cách đều | 24 26 28 30 | 27 °C |
+| Biên độ nhiệt trong kỳ | 22 25 32 29 | 10 °C |
+
+Bắc và Đông dùng k = 1, Nam và Tây dùng k = −1. Nhập trị tuyệt đối của độ, phút và giây. Bộ đổi góc chung giới hạn 180°, cần tự kiểm tra giới hạn 90° khi nhập vĩ độ. Chỉ dùng khoảng cách Euclid cho tọa độ phẳng cùng hệ quy chiếu, cùng đơn vị.
 
 ## Cài đặt
 
@@ -22,9 +39,9 @@ Bộ cài ghi vào %LOCALAPPDATA%\LongNgo.CongThucSTEM và đăng ký LongNgo.Co
 
 ## Chuyển từ 0.1 và gỡ
 
-Nếu đã chạy phiên thử 0.1, dùng GoCaiDat.cmd trong thư mục **cũ** để dừng đăng ký thử rồi đóng cửa sổ HTTPS. Nếu đã thêm tiện ích web thủ công, gỡ bản thử cũ trong My Add-ins. Chứng chỉ phát triển cũ có thể được dùng chung với dự án khác. Bản RC1 không thay đổi chứng chỉ. Chỉ khi đã xác nhận không còn dự án nào dùng chung, có thể dùng `npx office-addin-dev-certs uninstall` tại thư mục dự án cũ.
+Nếu đã chạy phiên thử 0.1, dùng GoCaiDat.cmd trong thư mục **cũ** để dừng đăng ký thử rồi đóng cửa sổ HTTPS. Nếu đã thêm tiện ích web thủ công, gỡ bản thử cũ trong My Add-ins. Chứng chỉ phát triển cũ có thể được dùng chung với dự án khác. Bản RC2 không thay đổi chứng chỉ. Chỉ khi đã xác nhận không còn dự án nào dùng chung, có thể dùng `npx office-addin-dev-certs uninstall` tại thư mục dự án cũ.
 
-Để gỡ RC1, đóng Office và chạy lại **CongThucSTEM-Setup.exe**, chọn **No**, xác nhận **OK**. Chỉ các tệp và mục đăng ký của plugin được gỡ. Giữ lại tập tin cài đặt để dùng khi cần.
+Để gỡ RC2, đóng Office và chạy lại **CongThucSTEM-Setup.exe**, chọn **No**, xác nhận **OK**. Chỉ các tệp và mục đăng ký của plugin được gỡ. Giữ lại tập tin cài đặt để dùng khi cần.
 
 ## Bản web và mã nguồn
 
@@ -35,11 +52,11 @@ Office web vẫn có thể dùng [manifest.xml](manifest.xml) qua Upload My Add-
 - Dành cho người biên dịch trên Linux có Python, Node.js, binutils và phông chữ hỗ trợ toán. Chạy `python -m pip install ziglang==0.13.0`, `npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100`, `node check.cjs`, `python windows/build.py`. Các công cụ này chỉ cần khi tự tạo lại bộ cài.
 - Kiểm thử Windows cần thử Word 32/64-bit, lưu và mở lại cả ba loại tài liệu, kiểm tra cập nhật, gỡ và khởi động lại Office.
 
-Long Ngo · 2026
+Long Ngo · MIT · 2026
 
 ## Kiểm tra Office thật trên máy Windows
 
-Sau khi cài, chọn **Công Thức STEM → Kiểm tra Office → OK** lần lượt trong Word, Excel và PowerPoint. Tiện ích tạo một tài liệu mới, chèn mẫu nghiệm bậc hai và đọc số đối tượng trước và sau. Hộp thoại báo ứng dụng, phiên bản, số bit, kết quả và HRESULT. Kết quả đạt cần số đếm 0 → 1. Tài liệu mới vẫn mở để kiểm tra. Tiện ích không tự lưu hoặc gửi đi.
+Sau khi cài, chọn **Công Thức STEM → Kiểm tra Office → OK** lần lượt trong Word, Excel và PowerPoint. Tiện ích tạo một tài liệu mới, chèn mẫu tọa độ DMS và đọc số đối tượng trước và sau. Hộp thoại báo ứng dụng, phiên bản, số bit, kết quả và HRESULT. Kết quả đạt cần số đếm 0 → 1. Tài liệu mới vẫn mở để kiểm tra. Tiện ích không tự lưu hoặc gửi đi.
 
 Kiểm tra thêm bằng mắt, sửa phương trình Word, lưu DOCX, XLSX và PPTX rồi mở lại. Thử cài đè, gỡ, mở lại Office và kiểm tra tài liệu cũ. Kiểm tra chèn mẫu và quét phần mềm độc hại là hai việc riêng biệt.
 
@@ -48,3 +65,13 @@ Kiểm tra thêm bằng mắt, sửa phương trình Word, lưu DOCX, XLSX và P
 - Trong bản ZIP mã nguồn, PowerShell chạy `.\windows\verify.ps1` để đối chiếu SHA-256 của EXE, xem trạng thái Authenticode và quét Defender. Thêm `-Installed` để kiểm tra cả hai DLL đã cài. Cần Microsoft Defender đang hoạt động, dữ liệu nhận dạng cập nhật và quyền quét. Script dừng nếu không quét được. Không tắt SmartScreen hoặc chính sách bảo mật Office để cài.
 - Để ký, dùng máy Windows có chứng chỉ ký mã được tin cậy trong CurrentUser/My cùng Windows SDK SignTool, Python, Zig, Node, canvas và objdump. Thiết lập STEM_CERT_THUMBPRINT với thumbprint công khai và STEM_TIMESTAMP_URL với URL RFC 3161 của nhà cung cấp. Chạy `python windows/build.py --sign` để ký và xác minh hai DLL trước khi nhúng, sau đó ký và xác minh EXE. Chạy lại kiểm tra trên đúng tệp đã ký với `-Installed -RequireSigned`. Không lưu khóa riêng trong kho.
 - Tham khảo [SignTool](https://learn.microsoft.com/windows/win32/seccrypto/signtool) và [Microsoft Defender](https://learn.microsoft.com/defender-endpoint/command-line-arguments-microsoft-defender-antivirus).
+
+## Quy trình RC2
+
+1. **Đóng gói**. Chạy `python windows/build.py` rồi `python windows/audit.py`. Kiểm tra cùng mã nguồn, thứ tự mẫu, ảnh, XML, hai DLL và installer. SHA-256 dùng đối chiếu dữ liệu. Authenticode xác minh danh tính người ký. Mỗi lần ký lại phải tạo lại dữ liệu băm.
+2. **Microsoft Artifact Signing**. Workflow Package and optionally sign STEM chạy tự động khi nguồn thay đổi. Cấu hình môi trường GitHub `artifact-signing` chỉ cho main, có người duyệt, Azure OIDC với quyền Certificate Profile Signer trên hồ sơ Public Trust, secrets AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID và variables STEM_ENDPOINT, STEM_ACCOUNT, STEM_PUBLIC_TRUST_PROFILE. Chọn Run workflow và public_trust khi có hồ sơ hợp lệ. Ký DLL, đóng gói rồi ký EXE với SHA-256 và RFC 3161. Đối chiếu danh tính Publisher trong windows-report.json. Không dùng Private Trust để công bố bản được Windows tin cậy công khai. [Điều kiện địa lý](https://learn.microsoft.com/azure/artifact-signing/quickstart).
+3. **Defender**. Workflow Windows installer checks quét EXE trong kho. Workflow đóng gói chạy kiểm tra riêng cho bản vừa tạo gồm EXE và hai DLL. Mỗi báo cáo chỉ áp dụng cho các hash ghi trong chính báo cáo. Máy không có Defender hoạt động sẽ báo thiếu kết quả.
+4. **Chrome**. Tải EXE từ URL phát hành qua Chrome có Safe Browsing bật. Nếu Chrome cảnh báo, dừng và ghi Warning hoặc Blocked. Khi được cung cấp tùy chọn quét sâu, cân nhắc chính sách chia sẻ tệp với Google. Không có cảnh báo chỉ là quan sát lúc tải, không phải chứng nhận sạch. [Hướng dẫn Google](https://support.google.com/chrome/answer/6261569).
+5. **Office thật**. Lần lượt chọn Kiểm tra Office trong Word, Excel, PowerPoint. Sau khi xác nhận, plugin lưu `office-Word.json`, `office-Excel.json`, `office-PowerPoint.json` tại `%LOCALAPPDATA%\LongNgo.CongThucSTEM`. Mỗi lần ghi đè kết quả ứng dụng tương ứng, không chứa văn bản tài liệu. Chỉ chấp nhận bản ghi khớp SHA-256 của DLL. Báo cáo tự tạo được giữ lại sau gỡ để đối chiếu.
+6. **Tổng hợp**. Từ thư mục giải nén mã nguồn có cùng EXE, chạy `.\windows\verify.ps1 -Installed` để ghi `windows-report.json`. Khi có quan sát thực tế từ Chrome, có thể thêm `-Chrome NoWarning -ChromeFile "đường dẫn tệp vừa tải" -ChromeUrl "URL HTTPS thực tế" -ChromeVersion "phiên bản thực tế"`. Nếu bị chặn, dùng `-Chrome Blocked` cùng URL và phiên bản, không chạy tệp bị chặn. Không ghi dữ liệu tài khoản vào URL. Chỉ dùng `-RequireSigned` cho gói đã ký.
+7. **GitHub Releases**. Workflow Publish reviewed RC2 đối chiếu EXE đã duyệt với release-rc2.json rồi tạo prerelease `v1.0.0-rc.2` khi tệp này thay đổi trên main hoặc khi chạy thủ công. Đính kèm EXE, LICENSE, SHA256SUMS.txt và audit.json. Đây là kênh thử nghiệm, không tự nâng thành stable. Trước khi phát hành chính thức, kiểm tra lại chữ ký, quét và thử trên đúng các byte cuối cùng, gồm cả mở lại DOCX/XLSX/PPTX.

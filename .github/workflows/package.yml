@@ -1,0 +1,91 @@
+name: Package and optionally sign STEM
+on:
+  push:
+    branches: [main]
+    paths: ['windows/**', 'app.js', 'engine.js', 'demo.html', 'style.css', 'LICENSE', '.github/workflows/package.yml']
+  workflow_dispatch:
+    inputs:
+      public_trust:
+        description: Use an approved Microsoft Artifact Signing Public Trust profile
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    environment: ${{ inputs.public_trust && 'artifact-signing' || 'build' }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile and check both DLLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install ziglang==0.13.0
+          npm install --no-save --package-lock=false --ignore-scripts @napi-rs/canvas@0.1.100
+          node check.cjs > /dev/null
+          python windows/build.py --dlls
+      - uses: azure/login@v3
+        if: inputs.public_trust
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - uses: azure/artifact-signing-action@v2
+        if: inputs.public_trust
+        with:
+          endpoint: ${{ vars.STEM_ENDPOINT }}
+          signing-account-name: ${{ vars.STEM_ACCOUNT }}
+          certificate-profile-name: ${{ vars.STEM_PUBLIC_TRUST_PROFILE }}
+          files-folder: ${{ github.workspace }}\windows\out
+          files-folder-filter: dll
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+      - name: Pack embedded DLLs without recompiling
+        shell: bash
+        run: python windows/build.py --pack
+      - uses: azure/artifact-signing-action@v2
+        if: inputs.public_trust
+        with:
+          endpoint: ${{ vars.STEM_ENDPOINT }}
+          signing-account-name: ${{ vars.STEM_ACCOUNT }}
+          certificate-profile-name: ${{ vars.STEM_PUBLIC_TRUST_PROFILE }}
+          files: ${{ github.workspace }}\CongThucSTEM-Setup.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+      - name: Hash final bytes, verify signatures and scan
+        shell: pwsh
+        run: |
+          python windows/audit.py --refresh
+          if ($LASTEXITCODE) { throw 'Audit failed' }
+          .\windows\verify.ps1 -BuildOutput -RequireSigned:${{ inputs.public_trust && '$true' || '$false' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checks-${{ github.run_id }}
+          path: |
+            audit.json
+            windows-report.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: installer-${{ github.run_id }}
+          path: |
+            CongThucSTEM-Setup.exe
+            SHA256SUMS.txt
+            LICENSE
+            windows/verify.ps1

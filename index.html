@@ -2,21 +2,25 @@
 <body><nav><strong><img src="icon.png" alt="" width="32" height="32"> Công Thức STEM</strong><a href="#setup">Cài đặt</a> · <a href="#guide">Hướng dẫn</a> · <a href="https://github.com/xulytiengviet/congthuc">GitHub ↗</a></nav>
 <div class="wrap">
 <div class="hero">
-<div><small>MICROSOFT OFFICE &nbsp; / &nbsp; 1.0 RC1</small>
+<div><small>MICROSOFT OFFICE &nbsp; / &nbsp; 1.0 RC2</small>
 <h1>Công Thức STEM<br><em>ngay trong Office.</em></h1>
-<p>Một thẻ Ribbon cho Word, Excel và PowerPoint. Chèn 24 mẫu Toán, Vật lý, Hóa học và Sinh học ngay cả khi ngoại tuyến.</p>
+<p>Một thẻ Ribbon cho Word, Excel và PowerPoint. Chèn 30 mẫu Toán, Vật lý, Hóa học, Sinh học và Địa lý ngay cả khi ngoại tuyến.</p>
 <a class="btn primary" href="CongThucSTEM-Setup.exe" download>Tải bộ cài Windows ↓</a>
 <a class="btn" href="demo.html">Mở trình soạn thảo ↗</a>
-<p><small>Office 32-bit và 64-bit · Windows 10/11 · RC1 chưa ký<br><a href="SHA256SUMS.txt">Kiểm tra SHA-256</a> · <a href="#setup">Hướng dẫn cài</a></small></p></div>
+<p><small>Office 32-bit và 64-bit · Windows 10/11 · RC2 chưa ký<br><a href="SHA256SUMS.txt">Kiểm tra SHA-256</a> · <a href="#setup">Hướng dẫn cài</a></small></p></div>
 <iframe src="demo.html" title="Thử soạn công thức trực tiếp"></iframe></div>
+<section id="geo-guide"><h2>Địa lý · 6 bài tính nhanh</h2><p>Chọn <b>Địa lý</b> trong trình soạn thảo, chọn dạng bài rồi thay số. Ô kết quả giúp kiểm tra phép tính. Nút trên Ribbon chèn biểu thức gốc.</p>
+<div class="cards"><article><h3>Tọa độ</h3>10°15′30″ Bắc tương ứng 10,258333° Bắc. Dùng dấu âm cho Nam và Tây. Khoảng cách phẳng cần hai điểm theo mét trong cùng hệ tọa độ.</article>
+<article><h3>Tỷ lệ xích</h3>Với bản đồ 1 : 50 000, mỗi cm bằng 500 m ngoài thực địa. Đo được 4 cm thì khoảng cách thực là 2 km.</article>
+<article><h3>Nhiệt độ</h3>Bốn lần đo cách đều 24, 26, 28 và 30 °C cho trung bình 27 °C và biên độ 6 °C.</article></div></section>
 <section id="setup"><h2>Cài một lần cho ba ứng dụng</h2>
 <div class="cards">
 <article><h3>01 · Tải bộ cài</h3>Lưu tài liệu, đóng Word, Excel và PowerPoint. Tải <a href="CongThucSTEM-Setup.exe" download>CongThucSTEM-Setup.exe</a>. Tệp đã chứa cả hai DLL và thư viện mẫu.</article>
 <article><h3>02 · Chọn Yes</h3>Chạy tệp và chọn Yes để cài hoặc cập nhật cho tài khoản hiện tại. Không cần máy chủ, Node.js hay chứng chỉ phát triển.</article>
 <article><h3>03 · Mở Office</h3>Chọn thẻ <b>Công Thức STEM</b> trên Ribbon. Đặt con trỏ trong tài liệu và bấm tên một mẫu để chèn. Muốn gỡ, đóng Office, chạy lại bộ cài và chọn No rồi OK.</article>
-</div><p>Bản RC1 chưa ký và chưa thử trên Office thật. Nếu từng chạy bản 0.1, xem <a href="https://github.com/xulytiengviet/congthuc#chuyển-từ-01-và-gỡ">cách dừng bản cũ</a>. <a href="https://github.com/xulytiengviet/congthuc/archive/refs/heads/main.zip">Tải mã nguồn ZIP</a>.</p>
+</div><p>Bản RC2 chưa ký và chưa thử trên Office thật. Nếu từng chạy bản 0.1, xem <a href="https://github.com/xulytiengviet/congthuc#chuyển-từ-01-và-gỡ">cách dừng bản cũ</a>. <a href="https://github.com/xulytiengviet/congthuc/archive/refs/heads/main.zip">Tải mã nguồn ZIP</a>.</p>
 <details><summary>Office trên web</summary>Với tài khoản hỗ trợ, tải <a href="manifest.xml" download>manifest.xml</a> và dùng My Add-ins → Upload My Add-in. Phiên bản này cần Internet và dùng bảng tác vụ.</details></section>
-<section><h2>Kiểm tra ngay trong Office</h2><p>Chọn <b>Công Thức STEM → Kiểm tra Office → OK</b> trong từng ứng dụng. Tiện ích tạo tài liệu mới, chèn một mẫu và báo số đối tượng trước và sau. Kết quả mong đợi là 0 → 1. Tài liệu thử được giữ mở để anh chị kiểm tra. Thao tác này không quét virus.</p></section><section id="guide"><h2>Chèn mẫu từ thanh Ribbon</h2>
+<section><h2>Kiểm tra ngay trong Office</h2><p>Chọn <b>Công Thức STEM → Kiểm tra Office → OK</b> trong từng ứng dụng. Tiện ích tạo tài liệu mới, chèn mẫu tọa độ, ghi kết quả JSON vào thư mục cài đặt và báo số đối tượng trước và sau. Kết quả mong đợi là 0 → 1. Tài liệu thử được giữ mở để anh chị kiểm tra. Thao tác này không quét virus.</p></section><section id="guide"><h2>Chèn mẫu từ thanh Ribbon</h2>
 <div class="cards"><article><h3>Word</h3>Đặt con trỏ trong DOCX. Chọn Toán học → Nghiệm bậc hai. Nhấp vào phương trình để sửa trong Equation. Nội dung bôi đen có thể bị thay thế.</article>
 <article><h3>PowerPoint</h3>Chọn trang chiếu ở chế độ Normal, bấm Vật lý → Động năng. Kéo ảnh PNG đến vị trí mong muốn.</article>
 <article><h3>Excel</h3>Chọn ô rồi bấm Hóa học → Ion sunfat. Ảnh được nhúng tại vị trí ô và không tham gia tính toán.</article></div>
@@ -25,4 +29,6 @@
 <li><b>Hóa học</b> · Gõ <code>Ca(OH)2</code>, <code>SO4^{2−}</code> hoặc <code>2H2 + O2 -&gt; 2H2O</code>. Kiểm tra hệ số phản ứng trước khi chèn.</li>
 <li><b>Sinh học</b> · Chọn Tần số alen, sửa các chỉ số <code>N_{AA}</code> và <code>N_{Aa}</code> theo ký hiệu của bài.</li></ol>
 <p>Tiện ích dàn trang một dòng theo một phần cú pháp LaTeX. Chưa hỗ trợ ma trận, tự cân bằng phản ứng hay kiểm tra tính đúng của biểu thức. Lưu mã trước khi đổi mẫu. Không tự đồng bộ thay đổi từ tài liệu về mã JSON.</p>
-</section><footer>Long Ngo · 2026 &nbsp; / &nbsp; <a href="https://github.com/xulytiengviet/congthuc/issues">Báo lỗi</a></footer></div></body></html>
+</section><section><h2>Kiểm nghiệm và phát hành</h2>
+<p>RC2 chưa có chữ ký công khai. Báo cáo đóng gói xác nhận cấu trúc tệp và SHA-256. Kết quả Defender, Chrome Safe Browsing và Office desktop cần được xác minh riêng. Giữ nguyên các tính năng bảo vệ khi tải.</p>
+<a href="audit.json">Báo cáo JSON</a> · <a href="https://github.com/xulytiengviet/congthuc/actions">GitHub Actions</a> · <a href="https://github.com/xulytiengviet/congthuc/releases">GitHub Releases</a></section><footer>Phát triển bởi Long Ngo · <a href="LICENSE">MIT</a> · 2026 &nbsp; / &nbsp; <a href="https://github.com/xulytiengviet/congthuc/issues">Báo lỗi</a></footer></div></body></html>

@@ -23,13 +23,63 @@ const samples=[
   ['Sinh','Quang hợp','6CO_2 + 6H_2O → C_6H_{12}O_6 + 6O_2'],
   ['Sinh','Hô hấp tế bào','C_6H_{12}O_6 + 6O_2 → 6CO_2 + 6H_2O'],
   ['Sinh','Mật độ quần thể','D = \\frac{N}{S}'],
-  ['Sinh','Hiệu suất sinh thái','H = \\frac{E_{n+1}}{E_n} × 100%']
+  ['Sinh','Hiệu suất sinh thái','H = \\frac{E_{n+1}}{E_n} × 100%'],
+  ['Địa lý','Tọa độ DMS → độ thập phân','θ = k(D + \\frac{M}{60} + \\frac{S}{3600})'],
+  ['Địa lý','Khoảng cách phẳng','d = \\sqrt{(x_2 − x_1)^2 + (y_2 − y_1)^2}'],
+  ['Địa lý','Tỷ lệ xích 1 : N','N = \\frac{D}{d}'],
+  ['Địa lý','Khoảng cách thực','D_{km} = \\frac{d_{cm} × N}{100000}'],
+  ['Địa lý','Nhiệt độ trung bình','T_{tb} = \\frac{T_1 + ... + T_n}{n}'],
+  ['Địa lý','Biên độ nhiệt','A = T_{max} − T_{min}']
 ]
+const geoHints=[
+  ['Nhập độ, phút, giây và k. Bắc/Đông dùng 1, Nam/Tây dùng -1. Vĩ độ tối đa 90°, kinh độ tối đa 180°.','10 15 30 1'],
+  ['Nhập x₁ y₁ x₂ y₂ theo mét trong cùng hệ tọa độ phẳng. Không dùng kinh, vĩ độ.','500000 1100000 503000 1104000'],
+  ['Nhập chiều dài thực D và chiều dài trên bản đồ d, cùng đơn vị.','200000 4'],
+  ['Nhập chiều dài trên bản đồ (cm) và mẫu số N của tỷ lệ 1 : N.','4 50000'],
+  ['Nhập các nhiệt độ (°C) cách đều theo thời gian. Mỗi giá trị có cùng trọng số.','24 26 28 30'],
+  ['Nhập các nhiệt độ (°C) trong cùng kỳ. Tính hiệu lớn nhất và nhỏ nhất.','22 25 32 29']
+]
+function geoResult(i,text){
+  const parts=text.trim().split(/[\s;]+/)
+  if(parts.some(t=>!/^[-+]?\d+(?:[.,]\d+)?$/.test(t)))throw Error('Dùng số cách nhau bằng khoảng trắng.')
+  const v=parts.map(t=>Number(t.replace(',','.')))
+  const [a,b,c,k]=v
+  if(v.some(n=>!Number.isFinite(n))||(i<4?v.length!==(i<2?4:2):v.length<2))throw Error('Kiểm tra số lượng và giá trị đầu vào.')
+  let result,unit='',prefix=''
+  if(i===0){
+    if(!Number.isInteger(a)||a<0||!Number.isInteger(b)||b<0||b>=60||c<0||c>=60||![1,-1].includes(k)||a+b/60+c/3600>180)throw Error('Kiểm tra độ, phút, giây và dấu k.')
+    result=k*(a+b/60+c/3600);unit='°'
+  }else if(i===1){result=Math.hypot(c-a,k-b);unit=' m'}
+  else if(i===2||i===3){
+    if(a<=0||b<=0)throw Error('Độ dài và mẫu số phải dương.')
+    if(i===2){result=a/b;prefix='1 : '}
+    else {result=a*b/100000;unit=' km'}
+  }else{
+    if(Math.min(...v)<-273.15)throw Error('Nhiệt độ dưới độ không tuyệt đối.')
+    result=i===4?v.reduce((s,n)=>s+n,0)/v.length:Math.max(...v)-Math.min(...v)
+    unit=' °C'
+  }
+  if(!Number.isFinite(result))throw Error('Vượt giới hạn tính toán.')
+  return prefix+Number(result.toPrecision(10)).toString().replace('.',',')+unit
+}
 const el=id=>document.getElementById(id)
 const input=el('src'),canvas=el('output'),msg=el('msg')
 let subject,tree,host
 function render(){
   msg.textContent=''
+  const idx=samples.filter(row=>row[0]==='Địa lý').findIndex(row=>row[2]===input.value)
+  el('geo').hidden=subject!=='Địa lý'||idx<0
+  if(!el('geo').hidden){
+    const [hint,values]=geoHints[idx]
+    el('geoHint').textContent=hint
+    const box=el('geoValues')
+    box.value=values
+    box.oninput=()=>{
+      try{el('geoOut').textContent=geoResult(idx,box.value)}
+      catch(e){el('geoOut').textContent=e.message}
+    }
+    box.oninput()
+  }
   try{
     tree=parse(input.value,subject==='Hóa')
     paint(canvas,tree,subject==='Hóa')
@@ -46,7 +96,7 @@ function choose(type,value){
   input.value=value??bank[0][2]
   el('bank').value=value?'':input.value
   el('keys').replaceChildren()
-  const chars={Toán:'± π ∫ ∑ ∞ ≤ ≥',Lý:'Δ λ Ω μ ρ θ ω',Hóa:'→ ⇌ · ↑ ↓ ^{2+} ^{−}',Sinh:'× → % ♂ ♀ α β'}
+  const chars={Toán:'± π ∫ ∑ ∞ ≤ ≥',Lý:'Δ λ Ω μ ρ θ ω',Hóa:'→ ⇌ · ↑ ↓ ^{2+} ^{−}',Sinh:'× → % ♂ ♀ α β','Địa lý':'° ′ ″ Δ φ λ ×'}
   for(const code of ['\\frac{a}{b}','\\sqrt{x}','^{2}','_{n}',...chars[type].split(' ')]){
     const b=document.createElement('button')
     b.textContent=({'\\frac{a}{b}':'a/b','\\sqrt{x}':'√x','^{2}':'x²','_{n}':'xₙ'})[code]||code
