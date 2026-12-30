@@ -16,8 +16,10 @@
 <div><small>30 CÔNG THỨC &nbsp; / &nbsp; 5 MÔN HỌC</small>
 <h1>Soạn công thức<br><em>trên trình duyệt.</em></h1>
 <p>Chọn mẫu Toán, Vật lý, Hóa học, Sinh học hoặc Địa lý. Thay ký hiệu, xem kết quả và xuất ảnh để chèn vào bài giảng.</p>
-<a class="btn primary" href="demo.html">Mở trình soạn thảo ↗</a>
-<p><small>Không cần cài phần mềm. Mã công thức được xử lý trên thiết bị của bạn.</small></p></div>
+<a class="btn primary" href="CongThucSTEM.html" download="CongThucSTEM.html" aria-describedby="offline"><span aria-hidden="true">↓ </span>Tải về</a>
+<a class="btn" href="demo.html">Dùng ngay ↗</a>
+<p id="offline">Mở <b>CongThucSTEM.html</b> bằng Chrome hoặc Edge để soạn ngoại tuyến. Không cần cài đặt.</p>
+<a href="manifest.xml" download>Tải tiện ích Office (.xml)</a> · <a href="#office">Cách cài</a></div>
 <iframe src="demo.html" title="Thử soạn công thức trực tiếp"></iframe></div>
 <section id="geo-guide"><h2>Địa lý · 6 bài tính nhanh</h2><p>Chọn <b>Địa lý</b> trong trình soạn thảo, chọn dạng bài rồi thay số. Ô kết quả giúp kiểm tra phép tính. Ảnh PNG chứa công thức gốc.</p>
 <div class="cards"><article><h3>Tọa độ</h3>10°15′30″ Bắc tương ứng 10,258333° Bắc. Dùng dấu âm cho Nam và Tây. Khoảng cách phẳng cần hai điểm theo mét trong cùng hệ tọa độ.</article>
@@ -34,10 +36,10 @@
 <li><b>Hóa học</b> · Gõ <code>Ca(OH)2</code>, <code>SO4^{2−}</code> hoặc <code>2H2 + O2 -&gt; 2H2O</code>. Kiểm tra hệ số phản ứng trước khi chèn.</li>
 <li><b>Sinh học</b> · Chọn Tần số alen, sửa các chỉ số <code>N_{AA}</code> và <code>N_{Aa}</code> theo ký hiệu của bài.</li></ol>
 <p>Trình soạn hỗ trợ một phần cú pháp LaTeX. Hãy tự kiểm tra tính đúng của biểu thức và hệ số phản ứng.</p>
-<details><summary>Dùng bảng tác vụ trong Office trên web</summary>Nếu tài khoản cho phép, chọn <a href="manifest.xml" download>manifest.xml</a> rồi nhập trong My Add-ins → Upload My Add-in. Tiện ích tải Office.js từ Microsoft và yêu cầu quyền đọc, ghi tài liệu để chèn công thức. Bạn có thể dùng chức năng xuất PNG độc lập nếu không muốn cấp quyền.</details></section>
+<details id="office"><summary>Dùng bảng tác vụ trong Office trên web</summary>Nếu tài khoản cho phép, chọn <a href="manifest.xml" download>manifest.xml</a> rồi nhập trong My Add-ins → Upload My Add-in. Tiện ích tải Office.js từ Microsoft và yêu cầu quyền đọc, ghi tài liệu để chèn công thức. Bạn có thể dùng chức năng xuất PNG độc lập nếu không muốn cấp quyền.</details></section>
 <section id="security"><h2>An toàn khi sử dụng</h2>
 <p>Trang này đã ngừng phân phối bộ cài Windows RC2 sau cảnh báo tải xuống của Chrome. Nếu còn giữ bản RC2, hãy tạm hoãn cài đặt và giữ nguyên chế độ bảo vệ của trình duyệt.</p>
-<p>Trình soạn web chỉ xuất PNG và JSON khi bạn chủ động chọn. Chỉ mở tệp công thức từ nguồn bạn tin cậy.</p>
+<p>Bản HTML chạy độc lập. Tiện ích Office cần kết nối mạng. Chỉ mở tệp công thức từ nguồn bạn tin cậy.</p>
 <a href="https://github.com/xulytiengviet/congthuc/issues">Báo sự cố trên GitHub</a></section>
 <footer>Phát triển bởi Long Ngo · <a href="LICENSE">MIT</a> · 2026</footer>
 </main></body></html>

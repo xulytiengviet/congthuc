@@ -1,0 +1,298 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data:; style-src 'sha256-pWRq+Ff2O0QE2cZypb7STXgPOH09XYB6/RwPVy6JE3o='; script-src 'sha256-rdS9mMpd3hFrsS6QofBlELJx0NSJAhQiJ0Ru59pKbao=' 'sha256-SW2Da7CCxFgS5p/TyS83eSCoSHAfRqW0Yhky7+6Nj6w='; frame-src 'self'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soạn công thức ngoại tuyến · Công Thức STEM</title><style>*{box-sizing:border-box}body{margin:0;color:#122b50;background:#f4f7fc;font:15px/1.55 "Segoe UI",Arial,sans-serif}a{color:#124dd1}header,strong,.tools,#keys,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,nav{justify-content:space-between}header{padding:13px 16px;background:white;border-bottom:1px solid #dae3f4}strong{font-size:19px;letter-spacing:-.6px}i{display:inline-grid;place-items:center;background:#204ed9;color:white;font: bold 24px Georgia;border-radius:10px;width:34px;height:34px}small,details{color:#526883}button,select,textarea,.btn{border:1px solid #d1dcec;background:white;color:#193455;padding:9px 12px;border-radius:9px;font:600 14px "Segoe UI",Arial,sans-serif;cursor:pointer}button:hover,.btn:hover{border-color:#2853e5;box-shadow:0 2px 8px #15429913}button:disabled{opacity:.45;cursor:default}.pane main{padding:16px;max-width:760px;margin:auto}#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}#tabs button{padding:10px 1px}.primary,[aria-pressed=true],#png{background:#204ed9;color:white;border-color:#204ed9}select,textarea,#insert{width:100%;margin:12px 0}.paper{background:white radial-gradient(#dfebfc .8px,transparent 1px) 0 0/14px 14px;border:1px solid #dce6f7;border-radius:14px;min-height:132px;display:flex;align-items:center;overflow:auto}canvas{margin:auto;max-width:100%;height:auto}#keys{gap:5px;margin:14px 0}#keys button{padding:6px 9px;min-width:33px;font:18px Georgia}textarea{cursor:text;font:16px/1.5 Consolas,monospace;min-height:80px;margin:5px 0 10px;resize:vertical}label,summary{font-size:14px;font-weight:600}summary{cursor:pointer}#msg{min-height:26px;color:#963c11;font-size:14px}details{margin:10px 0}nav,.wrap{width:min(1140px,92%);margin:auto}nav{padding:20px 0}nav a{text-decoration:none;font-weight:600}nav strong{margin-right:auto}.hero{display:grid;grid-template-columns:1fr 1.14fr;align-items:center;gap:6%;padding:48px 0 70px}.hero p{max-width:455px;font-size:18px;color:#435c79}.hero small,h3{color:#204ed9;font-weight:700;letter-spacing:1px}h1{font-size:clamp(38px,5.2vw,74px);line-height:1.1;letter-spacing:-.048em;margin:20px 0}em{font-style:normal;color:#204ed9}.btn{display:inline-block;text-decoration:none;padding:14px 18px;margin:8px 4px 0 0}iframe{width:100%;height:610px;border:1px solid #d8e3f5;border-radius:20px;box-shadow:0 25px 60px #173c811a}section{padding:24px 0;border-top:1px solid #d6e1f4}h2{font-size:30px;letter-spacing:-1px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}article{background:white;border-radius:16px;padding:20px;overflow-wrap:anywhere}h3{margin:0 0 10px}li{margin:10px 0}code{color:#1744a5}footer{padding:30px 0}@media(max-width:800px){.hero,.cards{display:block}.hero{padding:24px 0}iframe{margin-top:30px;height:700px}article{margin-bottom:12px}nav{font-size:13px}}
+
+#geo{padding:10px 0;border:0}#geoValues{width:100%;display:block;margin:6px 0;padding:9px;border:1px solid #ccd8ed;border-radius:8px;font:16px monospace}#geoOut{display:block;color:#1545b6;font-weight:700;overflow-wrap:anywhere}#geo small{display:block}@media(max-width:345px){#tabs button{font-size:12px}}
+</style>
+</head><body class="pane">
+<header><strong><i>∑</i> Công Thức</strong><small id="mode">Ngoại tuyến</small></header>
+<main>
+<div id="tabs"></div>
+<select aria-label="Công thức mẫu" id="bank"></select>
+<div class="paper"><canvas id="output" role="img"></canvas></div>
+<section id="geo" hidden><label id="geoHint" for="geoValues"></label><input id="geoValues" maxlength="480" autocomplete="off"><output id="geoOut" for="geoValues" aria-live="polite"></output><small>Tính thử · Chèn công thức gốc</small></section>
+<div id="keys"></div>
+<label for="src">Mã công thức</label>
+<textarea maxlength="500" id="src" spellcheck="false"></textarea>
+<label id="fallback" hidden><input type="checkbox" id="image"> Chèn ảnh thay cho phương trình Word</label>
+<button id="insert" class="primary" hidden data-valid>Chèn</button>
+<div class="tools"><button id="png" data-valid>Tải PNG</button><button id="copy">Sao chép mã</button><button id="save" data-valid>Lưu mã</button><button id="openButton">Mở mã</button></div>
+<input type="file" hidden id="open" accept=".json">
+<div id="msg" role="status"></div>
+<details><summary>Quy tắc nhập nhanh</summary>Gõ x^2, x_{12}, \frac{a}{b}, \sqrt{x}. Trong Hóa, gõ Ca(OH)2 hoặc SO4^{2−}. Dùng dấu ngoặc nhọn cho chỉ số nhiều ký tự. Đổi môn hoặc mẫu sẽ thay nội dung hiện tại.</details>
+</main><script>'use strict'
+const symbols={alpha:'α',beta:'β',gamma:'γ',lambda:'λ',theta:'θ',mu:'μ',rho:'ρ',sigma:'σ',omega:'ω',Delta:'Δ',pi:'π',pm:'±',times:'×',cdot:'·',int:'∫',sum:'∑',infty:'∞',to:'→',rightarrow:'→',rightleftharpoons:'⇌',approx:'≈',le:'≤',ge:'≥',partial:'∂',sin:'sin',cos:'cos',log:'log',ln:'ln'}
+function parse(source,chem=false){
+  if(!source.trim()||source.length>500) throw Error('Nhập từ 1 đến 500 ký tự.')
+  let s=source.trim().replace(/[\n\r\t]/g,' ')
+  if(chem) s=s.replaceAll('<=>','⇌').replaceAll('->','→').replace(/([A-Za-z)\]])(\d+)/g,'$1_{$2}')
+  let i=0
+  function atom(depth){
+    if(depth>24) throw Error('Quá nhiều cấp lồng nhau.')
+    const c=s[i++]
+    if(!c||'}^_'.includes(c)) throw Error('Thiếu đối số tại vị trí '+i)
+    if(c==='{') return row(depth+1)
+    if(c!=='\\') return c
+    const cmd=s.slice(i).match(/^[A-Za-z]+/)?.[0]||''
+    i+=cmd.length
+    if(cmd==='frac') return {frac:[atom(depth+1),atom(depth+1)]}
+    if(cmd==='sqrt') return {root:atom(depth+1)}
+    if(Object.hasOwn(symbols,cmd)) return symbols[cmd]
+    throw Error('Chưa hỗ trợ lệnh \\'+cmd)
+  }
+  function row(depth){
+    const list=[]
+    while(i<s.length&&s[i]!=='}'){
+      let base=atom(depth),sup,sub
+      while(s[i]==='^'||s[i]==='_'){
+        const up=s[i++]==='^'
+        if(up?sup:sub) throw Error('Trùng chỉ số.')
+        if(up) sup=atom(depth+1)
+        else sub=atom(depth+1)
+      }
+      list.push(sup||sub?{base,sup,sub}:base)
+    }
+    if(depth&&s[i++]!=='}') throw Error('Thiếu dấu }')
+    if(!list.length) throw Error('Nhóm rỗng.')
+    return list
+  }
+  const result=row(0)
+  if(i!==s.length) throw Error('Thừa dấu }')
+  return result
+}
+function wordXML(tree, upright=false){
+  const tag=(name,x)=>'<m:'+name+'>'+x+'</m:'+name+'>'
+  function render(n){
+    if(typeof n==='string') return tag('r',(upright?'<m:rPr><m:nor/></m:rPr>':'')+'<m:t xml:space="preserve">'+n.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</m:t>')
+    if(Array.isArray(n))return n.map(render).join('')
+    if(n.frac)return tag('f',tag('num',render(n.frac[0]))+tag('den',render(n.frac[1])))
+    if(n.root)return tag('rad','<m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/>'+tag('e',render(n.root)))
+    return tag(n.sub?n.sup?'sSubSup':'sSub':'sSup',tag('e',render(n.base))+(n.sub?tag('sub',render(n.sub)):'')+(n.sup?tag('sup',render(n.sup)):''))
+  }
+  return '<pkg:package xmlns:pkg="http://schemas.microsoft.com/office/2006/xmlPackage"><pkg:part pkg:name="/_rels/.rels" pkg:contentType="application/vnd.openxmlformats-package.relationships+xml"><pkg:xmlData><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships></pkg:xmlData></pkg:part><pkg:part pkg:name="/word/document.xml" pkg:contentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"><pkg:xmlData><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><w:body><w:p>'+tag('oMath',render(tree))+'</w:p></w:body></w:document></pkg:xmlData></pkg:part></pkg:package>'
+}
+// Each box carries its width, ascent, descent and baseline-relative paint operation.
+function paint(canvas,tree,upright){
+  const ctx=canvas.getContext('2d')
+  function box(n,z){
+    if(!n)return {w:0,a:0,d:0,draw(){}}
+    if(typeof n==='string'){
+      const font=(!upright&&/[a-zA-Zα-ω]/.test(n)?'italic ':'')+z+'px "Cambria Math","Times New Roman",serif'
+      ctx.font=font
+      const w=ctx.measureText(n).width+z*.035
+      return {w,a:z*.85,d:z*.28,draw(x,y){ctx.font=font;ctx.fillText(n,x,y)}}
+    }
+    if(Array.isArray(n)){
+      const b=n.map(t=>box(t,z))
+      return {w:b.reduce((v,t)=>v+t.w,0),a:Math.max(...b.map(t=>t.a)),d:Math.max(...b.map(t=>t.d)),draw(x,y){for(const t of b){t.draw(x,y);x+=t.w}}}
+    }
+    if(n.frac){
+      const [p,q]=n.frac.map(t=>box(t,z*.89)),w=Math.max(p.w,q.w)+z*.32
+      return {w,a:p.a+p.d+z*.36,d:q.a+q.d-z*.12,draw(x,y){
+        p.draw(x+(w-p.w)/2,y-z*.36-p.d)
+        q.draw(x+(w-q.w)/2,y-z*.12+q.a)
+        ctx.fillRect(x,y-z*.25,w,z*.046)
+      }}
+    }
+    if(n.root){
+      const b=box(n.root,z),a=b.a+.13*z
+      return {w:b.w+z*.72,a,d:b.d,draw(x,y){
+        b.draw(x+z*.65,y)
+        ctx.beginPath();ctx.moveTo(x,y-z*.22);ctx.lineTo(x+.15*z,y-z*.28)
+        ctx.lineTo(x+.32*z,y+b.d*.6);ctx.lineTo(x+.58*z,y-a)
+        ctx.lineTo(x+.7*z+b.w,y-a);ctx.lineWidth=.05*z;ctx.stroke()
+      }}
+    }
+    const b=box(n.base,z),p=box(n.sup,z*.68),q=box(n.sub,z*.68)
+    const hi=b.a*.65+p.d,lo=Math.max(z*.31,b.d*.8)
+    return {w:b.w+Math.max(p.w,q.w),a:Math.max(b.a,hi+p.a),d:Math.max(b.d,lo+q.d),draw(x,y){
+      b.draw(x,y);p.draw(x+b.w,y-hi);q.draw(x+b.w,y+lo)
+    }}
+  }
+  const b=box(tree,30)
+  if(b.w>3900||b.a+b.d>950) throw Error('Biểu thức quá lớn. Hãy tách thành nhiều dòng riêng.')
+  canvas.width=Math.ceil(b.w+24)*3
+  canvas.height=Math.ceil(b.a+b.d+24)*3
+  canvas.style.width=canvas.width/3+'px'
+  ctx.scale(3,3);ctx.fillStyle=ctx.strokeStyle='#102850'
+  b.draw(12,b.a+12)
+}
+</script><script>'use strict'
+const samples=[
+  ['Toán', 'Nghiệm bậc hai', 'x_{1,2} = \\frac{−b ± \\sqrt{b^2 − 4ac}}{2a}'],
+  ['Toán','Pythagore','a^2 + b^2 = c^2'],
+  ['Toán','Tích phân','∫_0^1 x^2 dx = \\frac{1}{3}'],
+  ['Toán','Cấp số cộng','S_n = \\frac{n(a_1 + a_n)}{2}'],
+  ['Toán','Phân phối chuẩn','f(x) = \\frac{1}{σ\\sqrt{2π}} e^{−\\frac{(x−μ)^2}{2σ^2}}'],
+  ['Toán','Đạo hàm','\\frac{d}{dx} x^n = nx^{n−1}'],
+  ['Lý','Động năng','E_k = \\frac{1}{2}mv^2'],
+  ['Lý','Định luật Ohm','I = \\frac{U}{R}'],
+  ['Lý','Lực hấp dẫn','F = G\\frac{m_1 m_2}{r^2}'],
+  ['Lý','Sóng cơ','v = λf'],
+  ['Lý','Khí lý tưởng','pV = nRT'],
+  ['Lý','Năng lượng nghỉ','E_0 = mc^2'],
+  ['Hóa','Tạo nước','2H2 + O2 -> 2H2O'],
+  ['Hóa','Nhóm lồng nhau','K4[Fe(CN)6]'],
+  ['Hóa','Ion sunfat','SO4^{2−}'],
+  ['Hóa','Muối ngậm nước','CuSO4·5H2O'],
+  ['Hóa','Cân bằng amoniac','N2 + 3H2 <=> 2NH3'],
+  ['Hóa','Ion hóa axit','CH3COOH ⇌ CH3COO^{−} + H^{+}'],
+  ['Sinh','Hardy–Weinberg','p^2 + 2pq + q^2 = 1'],
+  ['Sinh','Tần số alen','p = \\frac{2N_{AA} + N_{Aa}}{2N}'],
+  ['Sinh','Quang hợp','6CO_2 + 6H_2O → C_6H_{12}O_6 + 6O_2'],
+  ['Sinh','Hô hấp tế bào','C_6H_{12}O_6 + 6O_2 → 6CO_2 + 6H_2O'],
+  ['Sinh','Mật độ quần thể','D = \\frac{N}{S}'],
+  ['Sinh','Hiệu suất sinh thái','H = \\frac{E_{n+1}}{E_n} × 100%'],
+  ['Địa lý','Tọa độ DMS → độ thập phân','θ = k(D + \\frac{M}{60} + \\frac{S}{3600})'],
+  ['Địa lý','Khoảng cách phẳng','d = \\sqrt{(x_2 − x_1)^2 + (y_2 − y_1)^2}'],
+  ['Địa lý','Tỷ lệ xích 1 : N','N = \\frac{D}{d}'],
+  ['Địa lý','Khoảng cách thực','D_{km} = \\frac{d_{cm} × N}{100000}'],
+  ['Địa lý','Nhiệt độ trung bình','T_{tb} = \\frac{T_1 + ... + T_n}{n}'],
+  ['Địa lý','Biên độ nhiệt','A = T_{max} − T_{min}']
+]
+const geoHints=[
+  ['Nhập độ, phút, giây và k. Bắc/Đông dùng 1, Nam/Tây dùng -1. Vĩ độ tối đa 90°, kinh độ tối đa 180°.','10 15 30 1'],
+  ['Nhập x₁ y₁ x₂ y₂ theo mét trong cùng hệ tọa độ phẳng. Không dùng kinh, vĩ độ.','500000 1100000 503000 1104000'],
+  ['Nhập chiều dài thực D và chiều dài trên bản đồ d, cùng đơn vị.','200000 4'],
+  ['Nhập chiều dài trên bản đồ (cm) và mẫu số N của tỷ lệ 1 : N.','4 50000'],
+  ['Nhập các nhiệt độ (°C) cách đều theo thời gian. Mỗi giá trị có cùng trọng số.','24 26 28 30'],
+  ['Nhập các nhiệt độ (°C) trong cùng kỳ. Tính hiệu lớn nhất và nhỏ nhất.','22 25 32 29']
+]
+function geoResult(i,text){
+  const parts=text.trim().split(/[\s;]+/)
+  if(parts.some(t=>!/^[-+]?\d+(?:[.,]\d+)?$/.test(t)))throw Error('Dùng số cách nhau bằng khoảng trắng.')
+  const v=parts.map(t=>Number(t.replace(',','.')))
+  const [a,b,c,k]=v
+  if(v.some(n=>!Number.isFinite(n))||(i<4?v.length!==(i<2?4:2):v.length<2))throw Error('Kiểm tra số lượng và giá trị đầu vào.')
+  let result,unit='',prefix=''
+  if(i===0){
+    if(!Number.isInteger(a)||a<0||!Number.isInteger(b)||b<0||b>=60||c<0||c>=60||![1,-1].includes(k)||a+b/60+c/3600>180)throw Error('Kiểm tra độ, phút, giây và dấu k.')
+    result=k*(a+b/60+c/3600);unit='°'
+  }else if(i===1){result=Math.hypot(c-a,k-b);unit=' m'}
+  else if(i===2||i===3){
+    if(a<=0||b<=0)throw Error('Độ dài và mẫu số phải dương.')
+    if(i===2){result=a/b;prefix='1 : '}
+    else {result=a*b/100000;unit=' km'}
+  }else{
+    if(Math.min(...v)<-273.15)throw Error('Nhiệt độ dưới độ không tuyệt đối.')
+    result=i===4?v.reduce((s,n)=>s+n,0)/v.length:Math.max(...v)-Math.min(...v)
+    unit=' °C'
+  }
+  if(!Number.isFinite(result))throw Error('Vượt giới hạn tính toán.')
+  return prefix+Number(result.toPrecision(10)).toString().replace('.',',')+unit
+}
+const el=id=>document.getElementById(id)
+const input=el('src'),canvas=el('output'),msg=el('msg')
+let subject,tree,host
+function render(){
+  msg.textContent=''
+  const idx=samples.filter(row=>row[0]==='Địa lý').findIndex(row=>row[2]===input.value)
+  el('geo').hidden=subject!=='Địa lý'||idx<0
+  if(!el('geo').hidden){
+    const [hint,values]=geoHints[idx]
+    el('geoHint').textContent=hint
+    const box=el('geoValues')
+    box.value=values
+    box.oninput=()=>{
+      try{el('geoOut').textContent=geoResult(idx,box.value)}
+      catch(e){el('geoOut').textContent=e.message}
+    }
+    box.oninput()
+  }
+  try{
+    tree=parse(input.value,subject==='Hóa')
+    paint(canvas,tree,subject==='Hóa')
+    canvas.setAttribute('aria-label',input.value)
+  }catch(e){tree=null;msg.textContent=e.message}
+  canvas.hidden=!tree
+  for(const b of document.querySelectorAll('[data-valid]'))b.disabled=!tree
+}
+function choose(type,value){
+  subject=type
+  for(const b of el('tabs').children)b.setAttribute('aria-pressed',b.textContent===type)
+  const bank=samples.filter(s=>s[0]===type)
+  el('bank').replaceChildren(new Option('Chọn công thức mẫu…',''),...bank.map(s=>new Option(s[1],s[2])))
+  input.value=value??bank[0][2]
+  el('bank').value=value?'':input.value
+  el('keys').replaceChildren()
+  const chars={Toán:'± π ∫ ∑ ∞ ≤ ≥',Lý:'Δ λ Ω μ ρ θ ω',Hóa:'→ ⇌ · ↑ ↓ ^{2+} ^{−}',Sinh:'× → % ♂ ♀ α β','Địa lý':'° ′ ″ Δ φ λ ×'}
+  for(const code of ['\\frac{a}{b}','\\sqrt{x}','^{2}','_{n}',...chars[type].split(' ')]){
+    const b=document.createElement('button')
+    b.textContent=({'\\frac{a}{b}':'a/b','\\sqrt{x}':'√x','^{2}':'x²','_{n}':'xₙ'})[code]||code
+    b.onclick=()=>{
+      const selection=input.value.slice(input.selectionStart,input.selectionEnd)
+      const text=selection?code.replace('{a}','{'+selection+'}').replace('{x}','{'+selection+'}'):code
+      input.setRangeText(text,input.selectionStart,input.selectionEnd,'end');input.focus();input.oninput()
+    }
+    el('keys').append(b)
+  }
+  render()
+}
+for(const type of new Set(samples.map(s=>s[0]))){
+  const b=document.createElement('button');b.textContent=type;b.onclick=()=>choose(type);el('tabs').append(b)
+}
+el('bank').onchange=e=>{if(e.target.value){input.value=e.target.value;render()}}
+input.oninput=()=>{el('bank').value='';render()}
+choose('Toán')
+function download(url,name){
+  const a=document.createElement('a');a.href=url;a.download=name;a.click()
+}
+el('png').onclick=()=>download(canvas.toDataURL(),'CongThuc.png')
+el('save').onclick=()=>download('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify([subject,input.value])),'CongThuc.json')
+el('openButton').onclick=()=>el('open').click()
+el('open').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  try{
+    if(file.size>8192)throw Error()
+    const pair=JSON.parse(await file.text())
+    if(!Array.isArray(pair)||!samples.some(s=>s[0]===pair[0])||typeof pair[1]!=='string')throw Error()
+    choose(...pair)
+  }catch{msg.textContent='Hãy chọn tệp JSON đã lưu từ Công Thức.'}
+  e.target.value=''
+}
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(input.value);msg.textContent='Đã sao chép mã.'}
+  catch{input.select();msg.textContent='Nhấn Ctrl+C để sao chép.'}
+}
+function writeSelection(data,options){
+  return new Promise((ok,fail)=>Office.context.document.setSelectedDataAsync(data,options,r=>
+    r.status===Office.AsyncResultStatus.Succeeded?ok():fail(Error(r.error.message))))
+}
+async function insert(){
+  if(!tree||!host)return
+  const image=canvas.toDataURL().split(',')[1]
+  const width=Math.min(440,canvas.width/4),height=width*canvas.height/canvas.width
+  if(host==='Word'&&!el('image').checked)
+    return writeSelection(wordXML(tree,subject==='Hóa'),{coercionType:Office.CoercionType.Ooxml})
+  if(host==='Excel'){
+    if(!Office.context.requirements.isSetSupported('ExcelApi','1.9'))throw Error('Cần ExcelApi 1.9. Hãy tải PNG.')
+    return Excel.run(async ctx=>{
+      const cell=ctx.workbook.getActiveCell()
+      cell.load('left,top')
+      await ctx.sync()
+      const shape=cell.worksheet.shapes.addImage(image)
+      shape.left=cell.left;shape.top=cell.top;shape.width=width;shape.height=height
+      await ctx.sync()
+    })
+  }
+  return writeSelection(image,{coercionType:Office.CoercionType.Image,imageWidth:width,imageHeight:height})
+}
+el('insert').onclick=async()=>{
+  const b=el('insert');b.disabled=true
+  try{await insert();msg.textContent='Đã chèn vào '+host+'.'}
+  catch(e){msg.textContent='Chèn thất bại. '+e.message+' Có thể tải PNG để chèn thủ công.'}
+  finally{b.disabled=!tree}
+}
+if(window.Office)Office.onReady(info=>{
+  if(!['Word','PowerPoint','Excel'].includes(info.host))return
+  host=info.host
+  el('insert').hidden=false
+  el('insert').textContent='Chèn vào '+host
+  el('fallback').hidden=host!=='Word'
+  el('mode').textContent=host
+})
+</script></body></html>

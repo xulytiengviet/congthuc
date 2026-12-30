@@ -4,11 +4,13 @@ import hashlib,json,sys,time,urllib.request,urllib.error
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 
+from offline import build,target
+assert target.read_text(encoding="utf8").encode()==build(), "Run python ci/offline.py"
 root=Path(__file__).resolve().parents[1]
 base='https://xulytiengviet.github.io/congthuc/'
 token='google052c9bd24ad20cdb.html'
 names=(root/'ci/web-files.txt').read_text().splitlines()
-expected={'.nojekyll','LICENSE','app.js','demo.html','engine.js','icon.png','index.html','manifest.xml','pane.html','sitemap.xml','style.css',token}
+expected={target.name,'.nojekyll','LICENSE','app.js','demo.html','engine.js','icon.png','index.html','manifest.xml','pane.html','sitemap.xml','style.css',token}
 assert set(names)==expected and len(names)==len(expected)
 assert (root/token).read_bytes()==('google-site-verification: '+token).encode()
 class Web(HTMLParser):
@@ -32,7 +34,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 opener=urllib.request.build_opener(NoRedirect)
 def check():
     records={}
-    for name in [token,'index.html','demo.html','app.js','engine.js','style.css','manifest.xml','pane.html','sitemap.xml','icon.png']:
+    for name in [token,target.name,'index.html','demo.html','app.js','engine.js','style.css','manifest.xml','pane.html','sitemap.xml','icon.png']:
         url=base+('' if name=='index.html' else name)
         with opener.open(url,timeout=15) as r:
             data=r.read()

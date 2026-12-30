@@ -1,6 +1,7 @@
 # Công Thức STEM · 1.0.0 RC2
 
 **[Dùng bản web](https://xulytiengviet.github.io/congthuc/demo.html)** · [SHA-256](SHA256SUMS.txt) · [Hướng dẫn](https://xulytiengviet.github.io/congthuc/) · [Dùng thử trong trình duyệt](https://xulytiengviet.github.io/congthuc/demo.html)
+Chọn **Tải về** trên [trang chủ](https://xulytiengviet.github.io/congthuc/) rồi mở CongThucSTEM.html bằng trình duyệt để dùng ngoại tuyến. Chọn **Dùng ngay** để soạn trực tuyến. Tiện ích Office có liên kết riêng và cần kết nối mạng.
 
 Tiện ích COM cho Microsoft Office desktop trên Windows 10/11 x86 và x64. Một tệp cài chứa hai DLL đã biên dịch, giao diện Ribbon, 30 phương trình Office Math, 30 ảnh PNG và trình soạn ngoại tuyến. Dùng trên tài khoản Windows hiện tại. Tệp RC2 chưa ký Authenticode. Microsoft Defender không phát hiện mối đe dọa trong EXE và hai DLL của RC2 tại thời điểm quét. Chrome trên Windows cảnh báo hoặc chặn lượt tải từ GitHub Pages. Không bỏ qua cảnh báo và chưa nên cài RC2. Chưa có kết quả Office thật.
 
@@ -12,7 +13,7 @@ Thuộc tính URL-prefix là [https://xulytiengviet.github.io/congthuc/](https:/
 
 Nhánh gh-pages chỉ chứa các tệp có trong [danh sách triển khai](ci/web-files.txt). Không sao chép nguyên nhánh main vào Pages. URL bộ cài Windows RC2 phải trả về 404 và không chuyển hướng. Báo cáo kiểm thử RC2 cũ liên quan tới lượt tải EXE, không phải kết luận của Google về bản web. Phiên bản lịch sử được lưu riêng trên GitHub. Bản ZIP nguồn loại bộ cài khỏi gói xuất. Các lệnh kiểm tra EXE chỉ áp dụng cho bản dựng có đúng tệp tương ứng.
 
-Chạy python ci/check_pages.py để kiểm tra cấu trúc trước khi triển khai. Sau khi cập nhật gh-pages, chạy python ci/check_pages.py --live hoặc workflow Check public Pages, Google verification and Chrome để so sánh từng tệp với nội dung công khai. Kiểm thử Chrome chỉ mở trang và thao tác với trình soạn thảo. Không thay thế báo cáo Vấn đề bảo mật của Google.
+Sau khi sửa demo.html, style.css, engine.js hoặc app.js, chạy `python ci/offline.py` để tạo lại CongThucSTEM.html. Chạy python ci/check_pages.py để kiểm tra cấu trúc trước khi triển khai. Sau khi cập nhật gh-pages, chạy python ci/check_pages.py --live hoặc workflow Check public Pages, Google verification and Chrome để so sánh từng tệp với nội dung công khai. Kiểm thử Chrome tải HTML, so sánh nội dung và thử bài Địa lý cả trong tệp cục bộ và trên trang web. Không thay thế báo cáo Vấn đề bảo mật của Google.
 
 ## Địa lý
 
