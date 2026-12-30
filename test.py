@@ -1,6 +1,6 @@
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ET.parse('manifest.xml')
 with sync_playwright() as pw:
@@ -23,6 +23,12 @@ with sync_playwright() as pw:
     for x in xmls: ET.fromstring(x)
     assert len(xmls)==30 and '<m:rad>' in xmls[0] and '<m:sSubSup>' in xmls[14]
     assert p.evaluate("JSON.stringify(parse('2Ca(OH)2',true))")== '["2","C","a","(","O","H",{"base":")","sub":["2"]}]'
+    p.locator('#tabs button').filter(has_text='Địa lý').click()
+    for i,expected in enumerate(['10,25833333°','5000 m','1 : 50000','2 km','27 °C','10 °C']):
+        p.select_option('#bank',index=i+1)
+        expect(p.locator('#geoOut')).to_have_text(expected)
+    p.fill('#geoValues','-5 1 9')
+    expect(p.locator('#geoOut')).to_have_text('14 °C')
     for bad in ['','x^','x^{','x_1_2',r'\bad','a}']:
         p.fill('#src',bad)
         assert p.is_disabled('#png')
@@ -30,7 +36,7 @@ with sync_playwright() as pw:
     with p.expect_download() as download: p.click('#save')
     p.fill('#src','x')
     p.set_input_files('#open',download.value.path())
-    assert p.input_value('#src')=='p^2 + q^2'
+    expect(p.locator('#src')).to_have_value('p^2 + q^2')
     with p.expect_download() as download: p.click('#png')
     assert download.value.path().read_bytes().startswith(b'\x89PNG')
     for host in ['Word','PowerPoint','Excel']:
